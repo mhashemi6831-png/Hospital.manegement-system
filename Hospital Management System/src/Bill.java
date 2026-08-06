@@ -1,0 +1,66 @@
+import java.util.ArrayList;
+
+public class Bill {
+	
+	private int billid;
+	private static int nextid=1;
+	private Patient patient;
+	private int amount;
+	private String paymentStatus;
+	private final int baseCost=100000;
+	
+	private ArrayList<String> costTitles;
+	private ArrayList<Integer> costs;
+	
+	
+	public void setPaymentStatus(String paymentStatus) {
+		this.paymentStatus=paymentStatus;
+	}
+	
+	public int getBillid() {
+		return billid;
+	}
+	public Patient getPatient() {
+		return patient;
+	}
+	public int getAmount() {
+		return amount;
+	}
+	public String getPaymentStatus() {
+		return paymentStatus;
+	}
+	
+	public Bill (Patient patient) {
+		this.billid=nextid++;
+		this.patient=patient;
+		this.amount=baseCost;
+		this.paymentStatus="نشده پرداخت.";
+		this.costTitles= new ArrayList<>();
+		this.costs= new ArrayList<>();
+	}
+	
+	
+	public void addCost(String title, int cost) {
+		costTitles.add(title);
+		costs.add(cost);
+		amount+=cost;
+	}
+	public void showBill() {
+		System.out.println("حساب صورت شماره:"+billid);
+		System.out.println("بیمار نام:"+patient.getName());
+		System.out.println("نهایی مبلغ:"+amount);
+		System.out.println("پرداخت وضعیت:"+paymentStatus);
+	}
+	public void showDetaileBill() {
+		System.out.println("حساب صورت شماره:"+billid);
+		System.out.println("بیمار نام:"+patient.getName());
+		System.out.println(" حساب صورت جزئیات:");
+		System.out.println("پذیرش: "+baseCost);
+		for (int i=0;i<costTitles.size();i++) {
+			System.out.println(costTitles.get(i)+ ": "+costs.get(i));
+		}
+		System.out.println("نهایی مبلغ:"+amount);
+		System.out.println("پرداخت وضعیت:"+paymentStatus);
+	}
+	
+}
