@@ -1,12 +1,19 @@
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 
 public class Hospital {
 	
 	private  ArrayList<Department> departments;
+	private ArrayList<Appointment> appointments;
+	private Department emergency;
+	private Department inPatientWard;
+	private Department spacialtyClinic;
 	
 	
-	public Hospital() {
+		public Hospital() {
 		this.departments= new ArrayList<>();
+		this.appointments= new ArrayList<>();
 		
 		Department emergency = new Department ("Emergency", 50);
 		Department spacialtyClinic = new Department ("Spacialty Clinic",50 );
@@ -48,14 +55,52 @@ public class Hospital {
 		inPatientWard.addDoctor(doctor11);
 	}
 	
-	
 	public ArrayList<Department> getDepartments(){
 		return departments;
 	}
+	public ArrayList<Appointment> getAppoinments(){
+		return appointments;
+	}
 	
-	public void addDepartment(Department department) {
+ 	public void addDepartment(Department department) {
 		departments.add(department);
 	}
+ 	public void admit (Patient patient, Doctor doctor) {
+ 		Appointment appointment= new Appointment(patient,doctor,inPatientWard,LocalDate.now(), LocalTime.now());
+ 		appointment.setAppointmentStatus("شد پذیرش.");
+ 		appointments.add(appointment);
+ 		inPatientWard.addPatient(patient);
+ 	}
+ 	public void emergency(Patient patient, Doctor doctor) {
+ 		Appointment appointment= new Appointment(patient, doctor,emergency, LocalDate.now(), LocalTime.now());
+ 		appointment.setAppointmentStatus("اورژانسی");
+ 		appointments.add(appointment);
+ 		emergency.addPatient(patient);
+ 	}
+ 	public void disCharge (Patient patient, Department department) {
+ 		department.removePatient(patient);
+ 		if (department.getCurrentPatients()==0) {
+ 			System.out.println("شد تخلیه کامل طور به بخش.");
+ 			//prize
+ 		}
+ 	}
+ 	public void visit(Patient patient, Doctor doctor, LocalDate date, LocalTime time) {
+ 		if (countDepAppointments(spacialtyClinic,date)==50) {
+ 			System.out.println(".است تکمیل روز این در کلینیک ظرفیت");
+ 			return;
+ 		}
+ 		if(countDocAppointments(doctor,date)==15) {
+ 			System.out.println(".است تکمیل روز این در موردنظر پزشک نوبت ظرفیت");
+ 			return;
+ 		}
+ 		if(checkAppointmentTime(doctor,date,time)) {
+ 			System.out.println(".است شده رزرو قبلا موردنظر پزشک برای ساعت این");
+ 			return;
+ 		}
+ 			Appointment appointment= new Appointment(patient, doctor,spacialtyClinic, date, time);
+ 			appointments.add(appointment);
+ 			spacialtyClinic.addPatient(patient);
+ 	}
 	public void removeDeprtmenyts(Department department) {
 		departments.remove(department);
 	}
@@ -78,4 +123,38 @@ public class Hospital {
 			}
 		}
 	}
+	public int countDocAppointments(Doctor doctor, LocalDate date) {
+		int count=0;
+		
+		for(int i=0; i<appointments.size();i++) {
+			Appointment a= appointments.get(i);
+			if(a.getDoctor()== doctor && a.getAppointmentDate().equals(date)) {
+				count++;
+			}
+		}
+		return count;
+	}
+	public int countDepAppointments(Department department, LocalDate date) {
+		int count=0;
+		
+		for(int i=0; i<appointments.size();i++) {
+			Appointment a= appointments.get(i);
+			
+			if(a.getDepartment()==department  && a.getAppointmentDate().equals(date)) {
+				count++;
+			}
+		}
+		return count;
+	}
+	public boolean checkAppointmentTime(Doctor doctor, LocalDate date, LocalTime time) {
+		for (int i=0; i<appointments.size(); i++) {
+			Appointment a = appointments.get(i);
+			if(a.getDoctor()==doctor && a.getAppointmentDate().equals(date) && a.getAppointmentTime().equals(time)) {
+				return true;
+			}
+		}
+		return false;
+	}
+	
+	
 }

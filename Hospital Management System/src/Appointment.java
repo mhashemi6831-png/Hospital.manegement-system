@@ -10,11 +10,13 @@ public class Appointment {
 	private String appointmentStatus;
 	private LocalDate appointmentDate;
 	private LocalTime appointmentTime;
+	private Department department;
 	
-	public Appointment (Patient patient, Doctor doctor,LocalDate appointmentDate,  LocalTime appointmentTime) {
+	public Appointment (Patient patient, Doctor doctor,Department department,LocalDate appointmentDate,  LocalTime appointmentTime) {
 		this.appointmentid = nextid++;
 		this.patient=patient;
 		this.doctor=doctor;
+		this.department=department;
 		this.appointmentDate=appointmentDate;
 		this.appointmentTime=appointmentTime;
 		this.appointmentStatus= "شده رزرو.";
@@ -35,6 +37,9 @@ public class Appointment {
 	}
 	public Doctor getDoctor() {
 		return doctor;
+	}
+	public Department getDepartment() {
+		return department;
 	}
 	public String getAppointmentStatus() {
 		return appointmentStatus;
