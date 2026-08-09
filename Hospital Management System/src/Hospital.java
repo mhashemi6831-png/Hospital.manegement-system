@@ -66,12 +66,20 @@ public class Hospital {
 		departments.add(department);
 	}
  	public void admit (Patient patient, Doctor doctor) {
+ 		if(countDocPatients(doctor)==20) {
+ 			System.out.println(".است تکمیل موردنظر پزشک بیماران ظرفیت");
+ 			return;
+ 		}
  		Appointment appointment= new Appointment(patient,doctor,inPatientWard,LocalDate.now(), LocalTime.now());
  		appointment.setAppointmentStatus("شد پذیرش.");
  		appointments.add(appointment);
  		inPatientWard.addPatient(patient);
  	}
  	public void emergency(Patient patient, Doctor doctor) {
+ 		if(countDocEmPatients(doctor)==20) {
+ 			System.out.println(".است تکمیل روز این در موردنظر پزشک بیماران ظرفیت");
+ 			return;
+ 		}
  		Appointment appointment= new Appointment(patient, doctor,emergency, LocalDate.now(), LocalTime.now());
  		appointment.setAppointmentStatus("اورژانسی");
  		appointments.add(appointment);
@@ -155,6 +163,25 @@ public class Hospital {
 		}
 		return false;
 	}
-	
+	public int countDocPatients(Doctor doctor) {
+		int count=0;
+		for(int i=0; i<appointments.size(); i++) {
+			Appointment a= appointments.get(i);
+			if(a.getDoctor()== doctor) {
+				count++;
+			}
+		}
+		return count;
+	}
+	public int countDocEmPatients(Doctor doctor) {
+		int count=0;
+		for(int i=0; i<appointments.size(); i++) {
+			Appointment a= appointments.get(i);
+			if(a.getDoctor()== doctor) {
+				count++;
+			}
+		}
+		return count;
+	}
 	
 }
