@@ -59,6 +59,7 @@ public class Department {
 	public void addPatient(Patient patient) {
 		if (currentPatients<capacity) {
 		patients.add(patient);
+		currentPatients++;
 		} else {
 			System.out.println("است تکمیل ظرفیت.");
 		}
@@ -68,6 +69,12 @@ public class Department {
 	}
 	public void removePatient(Patient patient) {
 		patients.remove(patient);
+		if (patients.remove(patient)) {
+			currentPatients--;
+		}else {
+			System.out.println("ندارد وجود بخش این در بیمار این.");
+		}
+		
 	}
 	
 	
