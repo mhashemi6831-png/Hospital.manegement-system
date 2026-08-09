@@ -87,6 +87,12 @@ public class Hospital {
  	}
  	public void disCharge (Patient patient, Department department) {
  		department.removePatient(patient);
+ 		for(int i=0; i<appointments.size(); i++) {
+ 			Appointment a= appointments.get(i);
+ 			if(a.getPatient()==patient && a.getDepartment()==department) {
+ 				a.setAppointmentStatus(".شد ترخیص");
+ 			}
+ 		}
  		if (department.getCurrentPatients()==0) {
  			System.out.println("شد تخلیه کامل طور به بخش.");
  			//prize
@@ -108,6 +114,9 @@ public class Hospital {
  			Appointment appointment= new Appointment(patient, doctor,spacialtyClinic, date, time);
  			appointments.add(appointment);
  			spacialtyClinic.addPatient(patient);
+ 	}
+ 	public void completeVisit(Appointment appointment) {
+ 		appointment.setAppointmentStatus(".شد ویزیت");
  	}
 	public void removeDeprtmenyts(Department department) {
 		departments.remove(department);
@@ -136,7 +145,7 @@ public class Hospital {
 		
 		for(int i=0; i<appointments.size();i++) {
 			Appointment a= appointments.get(i);
-			if(a.getDoctor()== doctor && a.getAppointmentDate().equals(date)) {
+			if(a.getDoctor()== doctor && a.getAppointmentDate().equals(date)&& !a.getAppointmentStatus().equals(".شد ویزیت")) {
 				count++;
 			}
 		}
@@ -148,7 +157,7 @@ public class Hospital {
 		for(int i=0; i<appointments.size();i++) {
 			Appointment a= appointments.get(i);
 			
-			if(a.getDepartment()==department  && a.getAppointmentDate().equals(date)) {
+			if(a.getDepartment()==department  && a.getAppointmentDate().equals(date)&& !a.getAppointmentStatus().equals(".شد ویزیت")) {
 				count++;
 			}
 		}
@@ -167,7 +176,7 @@ public class Hospital {
 		int count=0;
 		for(int i=0; i<appointments.size(); i++) {
 			Appointment a= appointments.get(i);
-			if(a.getDoctor()== doctor) {
+			if(a.getDoctor()== doctor && a.getDepartment()== inPatientWard && !a.getAppointmentStatus().equals(".شد ترخیص")) {
 				count++;
 			}
 		}
@@ -177,7 +186,7 @@ public class Hospital {
 		int count=0;
 		for(int i=0; i<appointments.size(); i++) {
 			Appointment a= appointments.get(i);
-			if(a.getDoctor()== doctor) {
+			if(a.getDoctor()== doctor && !a.getAppointmentStatus().equals(".شد ترخیص")) {
 				count++;
 			}
 		}
