@@ -70,4 +70,5 @@ public class Department {
 		patients.remove(patient);
 	}
 	
+	
 }
