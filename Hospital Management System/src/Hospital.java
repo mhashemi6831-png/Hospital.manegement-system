@@ -56,6 +56,16 @@ public class Hospital {
 	}
 	
 	
+		public Department getSpacialtyClinic() {
+		    return spacialtyClinic;
+		}
+		public Department getInPatientWard() {
+		    return inPatientWard;
+		}
+		public Department getEmergency() {
+		    return emergency;
+		}	
+	
 	public ArrayList<Department> getDepartments(){
 		return departments;
 	}
@@ -194,13 +204,5 @@ public class Hospital {
 		return count;
 	}
 	
-	public Department getSpacialtyClinic() {
-	    return spacialtyClinic;
-	}
-	public Department getInPatientWard() {
-	    return inPatientWard;
-	}
-	public Department getEmergency() {
-	    return emergency;
-	}
+	
 }
