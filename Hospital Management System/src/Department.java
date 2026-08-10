@@ -52,7 +52,6 @@ public class Department {
 			System.out.println(patients.get(i));
 		}
 	}
-	
 	public void addDoctor(Doctor doctor) {
 		doctors.add(doctor);
 	}
@@ -61,14 +60,13 @@ public class Department {
 		patients.add(patient);
 		currentPatients++;
 		} else {
-			System.out.println("است تکمیل ظرفیت.");
+			System.out.println(".است نکمیل بخش این ظرفیت");
 		}
 	}
 	public void removeDoctor(Doctor doctor) {
 		doctors.remove(doctor);
 	}
 	public void removePatient(Patient patient) {
-		patients.remove(patient);
 		if (patients.remove(patient)) {
 			currentPatients--;
 		}else {

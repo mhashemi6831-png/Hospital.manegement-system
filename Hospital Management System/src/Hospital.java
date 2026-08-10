@@ -15,9 +15,9 @@ public class Hospital {
 		this.departments= new ArrayList<>();
 		this.appointments= new ArrayList<>();
 		
-		Department emergency = new Department ("Emergency", 50);
-		Department spacialtyClinic = new Department ("Spacialty Clinic",50 );
-		Department inPatientWard = new Department ("In Patient Ward", 100);
+		this.emergency = new Department ("Emergency", 3);
+		this.spacialtyClinic = new Department ("Spacialty Clinic",5 );
+		this.inPatientWard = new Department ("In Patient Ward", 5);
 		
 		addDepartment(emergency);
 		addDepartment(spacialtyClinic);
@@ -55,6 +55,7 @@ public class Hospital {
 		inPatientWard.addDoctor(doctor11);
 	}
 	
+	
 	public ArrayList<Department> getDepartments(){
 		return departments;
 	}
@@ -66,7 +67,7 @@ public class Hospital {
 		departments.add(department);
 	}
  	public void admit (Patient patient, Doctor doctor) {
- 		if(countDocPatients(doctor)==20) {
+ 		if(countDocPatients(doctor)==1) {
  			System.out.println(".است تکمیل موردنظر پزشک بیماران ظرفیت");
  			return;
  		}
@@ -76,7 +77,7 @@ public class Hospital {
  		inPatientWard.addPatient(patient);
  	}
  	public void emergency(Patient patient, Doctor doctor) {
- 		if(countDocEmPatients(doctor)==20) {
+ 		if(countDocEmPatients(doctor)==1) {
  			System.out.println(".است تکمیل روز این در موردنظر پزشک بیماران ظرفیت");
  			return;
  		}
@@ -99,11 +100,11 @@ public class Hospital {
  		}
  	}
  	public void visit(Patient patient, Doctor doctor, LocalDate date, LocalTime time) {
- 		if (countDepAppointments(spacialtyClinic,date)==50) {
+ 		if (countDepAppointments(spacialtyClinic,date)==5) {
  			System.out.println(".است تکمیل روز این در کلینیک ظرفیت");
  			return;
  		}
- 		if(countDocAppointments(doctor,date)==15) {
+ 		if(countDocAppointments(doctor,date)==2) {
  			System.out.println(".است تکمیل روز این در موردنظر پزشک نوبت ظرفیت");
  			return;
  		}
@@ -186,11 +187,20 @@ public class Hospital {
 		int count=0;
 		for(int i=0; i<appointments.size(); i++) {
 			Appointment a= appointments.get(i);
-			if(a.getDoctor()== doctor && !a.getAppointmentStatus().equals(".شد ترخیص")) {
+			if(a.getDoctor()== doctor && a.getDepartment()==emergency &&!a.getAppointmentStatus().equals(".شد ترخیص")) {
 				count++;
 			}
 		}
 		return count;
 	}
 	
+	public Department getSpacialtyClinic() {
+	    return spacialtyClinic;
+	}
+	public Department getInPatientWard() {
+	    return inPatientWard;
+	}
+	public Department getEmergency() {
+	    return emergency;
+	}
 }
