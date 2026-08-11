@@ -116,7 +116,7 @@ public class Hospital {
  	 			return;
  			}
  			
- 			if(countDocEmPatients(doctor)==1) {
+ 			if(countDocEmPatients(doctor)==2) {
  	 			System.out.println(".است تکمیل موردنظر پزشک بیماران ظرفیت");
  	 			return;
  	 		}
@@ -133,7 +133,7 @@ public class Hospital {
  		
  		if(inPatientWard.getCurrentPatients()<inPatientWard.getCapacity()) {
  			
- 			if(countDocPatients(doctor)==1) {
+ 			if(countDocPatients(doctor)==2) {
  	 			System.out.println(".است تکمیل موردنظر پزشک بیماران ظرفیت");
  	 			return;
  	 		}
@@ -173,7 +173,19 @@ public class Hospital {
  	}
  	public void visit(Patient patient, Doctor doctor, LocalDate date, LocalTime time) {
  		
+ 		if(date.isBefore(LocalDate.now())) {
+ 			System.out.println("تاریخ وارد شده نامتعبر است.");
+ 			return;
+ 		}
  		
+ 		if(LocalDate.now().equals(date) && time.isBefore(LocalTime.now())) {
+ 			System.out.println("زمان وارد شده نامتعبر است.");
+ 			return;
+ 		}
+ 		if( !((!time.isBefore(LocalTime.of(8, 0)) && time.isBefore(LocalTime.of(11, 30))) || (!time.isBefore(LocalTime.of(16, 0)) && time.isBefore(LocalTime.of(19, 30)))) ) {
+ 			System.out.println("زمان وارد شده نامتعبر است.");
+ 			return;
+ 		}
  		
  		if (countDepAppointments(spacialtyClinic,date)==5) {
  			System.out.println(".است تکمیل روز این در کلینیک ظرفیت");
@@ -375,16 +387,32 @@ public class Hospital {
 		System.out.println("شیفت با موفقیت ثبت شد.");
 	}
 	public boolean checkDocShift(Doctor doctor, LocalDate date, LocalTime time) {
-		
-		for(int i=0; i<shifts.size(); i++) {
-			Shift a= shifts.get(i);
-			if(a.getDoctor()==doctor && a.getDate().equals(date) && time.isBefore(a.getEndTime()) && !time.isBefore(a.getStartTime())) {
-				return true;
-			}
-			
-		}
-		return false;
+
+	    for (int i = 0; i < shifts.size(); i++) {
+
+	        Shift a = shifts.get(i);
+	        if (a.getDoctor() == doctor && a.getDate().equals(date)) {
+	        	
+	        	
+	        	 if (a.getEndTime().equals(LocalTime.of(0, 0))) {
+	        		 if (!time.isBefore(a.getStartTime())) {
+		                    return true;
+	        		 }
+
+	        	 } else {
+
+	                if (time.isBefore(a.getEndTime())
+	                        && !time.isBefore(a.getStartTime())) {
+	                    return true;
+	                }
+	            }
+	        }
+	    }
+
+	    return false;
 	}
+	
+	
 	
 	
 	
@@ -392,28 +420,124 @@ public class Hospital {
 
 	    Hospital hospital = new Hospital();
 
-	    LocalDate date = LocalDate.of(2026, 8, 12);
+	    Doctor doctor1 = hospital.getEmergency().getDoctorsList().get(0);
+	    Doctor doctor2 = hospital.getEmergency().getDoctorsList().get(1);
+	    Doctor doctor3 = hospital.getEmergency().getDoctorsList().get(2);
+	    Doctor doctor4 = hospital.getEmergency().getDoctorsList().get(3);
 
-	    Doctor doctor = hospital.getEmergency()
-	                            .getDoctorsList()
-	                            .get(0);
+	    LocalDate today = LocalDate.now();
 
-	    // دکتر اورژانس → شیفت شب مجاز است
-	    hospital.setDocShift(
-	            doctor,
-	            date,
-	            hospital.night
+	    // شیفت شب 4 دکتر
+	    hospital.setDocShift(doctor1, today, hospital.night);
+	    hospital.setDocShift(doctor2, today, hospital.night);
+	    hospital.setDocShift(doctor3, today, hospital.night);
+	    hospital.setDocShift(doctor4, today, hospital.night);
+
+
+	    Patient patient1 = new Patient(
+	            "بیمار یک", "1111111111", 20,
+	            "09120000001", "تهران",
+	            "P001", "A+", "اورژانسی",
+	            "تست", "09121111111"
 	    );
 
-	    // ساعت 07:00 داخل شیفت شب است
-	    boolean result = hospital.checkDocShift(
-	            doctor,
-	            date,
-	            LocalTime.of(7, 0)
+	    Patient patient2 = new Patient(
+	            "بیمار دو", "2222222222", 21,
+	            "09120000002", "تهران",
+	            "P002", "B+", "اورژانسی",
+	            "تست", "09122222222"
 	    );
 
-	    System.out.println(result);
+	    Patient patient3 = new Patient(
+	            "بیمار سه", "3333333333", 22,
+	            "09120000003", "تهران",
+	            "P003", "O+", "اورژانسی",
+	            "تست", "09123333333"
+	    );
+
+	    Patient patient4 = new Patient(
+	            "بیمار چهار", "4444444444", 23,
+	            "09120000004", "تهران",
+	            "P004", "AB+", "اورژانسی",
+	            "تست", "09124444444"
+	    );
+
+	    Patient patient5 = new Patient(
+	            "بیمار پنج", "5555555555", 24,
+	            "09120000005", "تهران",
+	            "P005", "A+", "اورژانسی",
+	            "تست", "09125555555"
+	    );
+
+	    Patient patient6 = new Patient(
+	            "بیمار شش", "6666666666", 25,
+	            "09120000006", "تهران",
+	            "P006", "B+", "اورژانسی",
+	            "تست", "09126666666"
+	    );
+
+	    Patient patient7 = new Patient(
+	            "بیمار هفت", "7777777777", 26,
+	            "09120000007", "تهران",
+	            "P007", "O+", "اورژانسی",
+	            "تست", "09127777777"
+	    );
+
+	    Patient patient8 = new Patient(
+	            "بیمار هشت", "8888888888", 27,
+	            "09120000008", "تهران",
+	            "P008", "AB+", "اورژانسی",
+	            "تست", "09128888888"
+	    );
+
+	    Patient patient9 = new Patient(
+	            "بیمار نه", "9999999999", 28,
+	            "09120000009", "تهران",
+	            "P009", "A+", "اورژانسی",
+	            "تست", "09129999999"
+	    );
+
+
+	    System.out.println("=================================");
+	    System.out.println("تست وضعیت بحرانی اورژانس");
+	    System.out.println("=================================");
+
+
+	    // 3 بیمار → اورژانس پر می‌شود
+	    System.out.println("---- بیمار 1 ----");
+	    hospital.emergency(patient1, doctor1);
+
+	    System.out.println("---- بیمار 2 ----");
+	    hospital.emergency(patient2, doctor2);
+
+	    System.out.println("---- بیمار 3 ----");
+	    hospital.emergency(patient3, doctor3);
+
+
+	    // 5 بیمار → بستری پر می‌شود
+	    System.out.println("---- بیمار 4 ----");
+	    hospital.emergency(patient4, doctor1);
+
+	    System.out.println("---- بیمار 5 ----");
+	    hospital.emergency(patient5, doctor2);
+
+	    System.out.println("---- بیمار 6 ----");
+	    hospital.emergency(patient6, doctor3);
+
+	    System.out.println("---- بیمار 7 ----");
+	    hospital.emergency(patient7, doctor4);
+
+	    System.out.println("---- بیمار 8 ----");
+	    hospital.emergency(patient8, doctor1);
+
+
+	    // هر دو بخش پر هستند
+	    System.out.println("---- بیمار 9 ----");
+	    hospital.emergency(patient9, doctor2);
 	}
+	
+	
+	
 	
 }
 
