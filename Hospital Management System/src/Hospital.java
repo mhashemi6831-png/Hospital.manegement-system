@@ -62,9 +62,9 @@ public class Hospital {
 			
 			
 			
-			this.morning=new Shift("صبح",null,null,LocalTime.of(8, 00),LocalTime.of(14, 00));
-			this.evening=new Shift("عصر",null,null,LocalTime.of(14, 00),LocalTime.of(20, 0));
-			this.night=new Shift("شب",null,null,LocalTime.of(20, 00),LocalTime.of(8, 00));
+			this.morning=new Shift("صبح",null,null,LocalTime.of(8, 00),LocalTime.of(16, 00));
+			this.evening=new Shift("عصر",null,null,LocalTime.of(16, 00),LocalTime.of(00, 00));
+			this.night=new Shift("شب",null,null,LocalTime.of(00, 00),LocalTime.of(8, 00));
 			
 		}
 	
@@ -110,6 +110,11 @@ public class Hospital {
  	public void emergency(Patient patient, Doctor doctor) {
  		Appointment appointment;
  		if(emergency.getCurrentPatients()<emergency.getCapacity()) {
+ 			
+ 			if(!checkDocShift(doctor,LocalDate.now(),LocalTime.now())) {
+ 	 			System.out.println("دکتر موردنظر در اورژانس حضور ندارد.");
+ 	 			return;
+ 			}
  			
  			if(countDocEmPatients(doctor)==1) {
  	 			System.out.println(".است تکمیل موردنظر پزشک بیماران ظرفیت");
@@ -167,8 +172,15 @@ public class Hospital {
  		}
  	}
  	public void visit(Patient patient, Doctor doctor, LocalDate date, LocalTime time) {
+ 		
+ 		
+ 		
  		if (countDepAppointments(spacialtyClinic,date)==5) {
  			System.out.println(".است تکمیل روز این در کلینیک ظرفیت");
+ 			return;
+ 		}
+ 		if(!checkDocShift(doctor,date,time)) {
+ 			System.out.println("دکتر مورد نظر در این رمان در کلینیک حضور ندارد.");
  			return;
  		}
  		if(countDocAppointments(doctor,date)==2) {
@@ -362,11 +374,17 @@ public class Hospital {
 		shifts.add(shift);
 		System.out.println("شیفت با موفقیت ثبت شد.");
 	}
-	
-	
-
-	
-	
+	public boolean checkDocShift(Doctor doctor, LocalDate date, LocalTime time) {
+		
+		for(int i=0; i<shifts.size(); i++) {
+			Shift a= shifts.get(i);
+			if(a.getDoctor()==doctor && a.getDate().equals(date) && time.isBefore(a.getEndTime()) && !time.isBefore(a.getStartTime())) {
+				return true;
+			}
+			
+		}
+		return false;
+	}
 	
 	
 	
@@ -374,124 +392,28 @@ public class Hospital {
 
 	    Hospital hospital = new Hospital();
 
-	    Doctor doctor1 = new Doctor(
-	        "تست1", "1111111111", 30, "09111111111",
-	        "الف", "111111111111", "عمومی"
+	    LocalDate date = LocalDate.of(2026, 8, 12);
+
+	    Doctor doctor = hospital.getEmergency()
+	                            .getDoctorsList()
+	                            .get(0);
+
+	    // دکتر اورژانس → شیفت شب مجاز است
+	    hospital.setDocShift(
+	            doctor,
+	            date,
+	            hospital.night
 	    );
 
-	    Doctor doctor2 = new Doctor(
-	        "تست2", "2222222222", 30, "09222222222",
-	        "ب", "222222222222", "عمومی"
+	    // ساعت 07:00 داخل شیفت شب است
+	    boolean result = hospital.checkDocShift(
+	            doctor,
+	            date,
+	            LocalTime.of(7, 0)
 	    );
 
-	    Doctor doctor3 = new Doctor(
-	        "تست3", "3333333333", 30, "09333333333",
-	        "ج", "333333333333", "عمومی"
-	    );
-
-	    Doctor doctor4 = new Doctor(
-	        "تست4", "4444444444", 30, "09444444444",
-	        "د", "444444444444", "عمومی"
-	    );
-
-	    Doctor doctor5 = new Doctor(
-	        "تست5", "5555555555", 30, "09555555555",
-	        "هـ", "555555555555", "چشم"
-	    );
-
-	    Doctor doctor6 = new Doctor(
-	        "تست6", "6666666666", 30, "09666666666",
-	        "و", "666666666666", "چشم"
-	    );
-
-	    Doctor doctor7 = new Doctor(
-	        "تست7", "7777777777", 30, "09777777777",
-	        "ز", "777777777777", "چشم"
-	    );
-
-	    Doctor doctor8 = new Doctor(
-	        "تست8", "8888888888", 30, "09888888888",
-	        "ح", "888888888888", "چشم"
-	    );
-
-	    Doctor doctor9 = new Doctor(
-	        "تست9", "9999999999", 30, "09999999999",
-	        "ط", "999999999999", "چشم"
-	    );
-
-	    // چهار دکتر اورژانس
-	    hospital.emergency.addDoctor(doctor1);
-	    hospital.emergency.addDoctor(doctor2);
-	    hospital.emergency.addDoctor(doctor3);
-	    hospital.emergency.addDoctor(doctor4);
-
-	    // پنج دکتر کلینیک
-	    hospital.spacialtyClinic.addDoctor(doctor5);
-	    hospital.spacialtyClinic.addDoctor(doctor6);
-	    hospital.spacialtyClinic.addDoctor(doctor7);
-	    hospital.spacialtyClinic.addDoctor(doctor8);
-	    hospital.spacialtyClinic.addDoctor(doctor9);
-
-	    LocalDate date1 = LocalDate.of(2026, 8, 11);
-	    LocalDate date2 = LocalDate.of(2026, 8, 12);
-
-
-	    // 1️⃣ سه دکتر اورژانس - صبح
-	    hospital.setDocShift(doctor1, date1, hospital.morning);
-	    hospital.setDocShift(doctor2, date1, hospital.morning);
-	    hospital.setDocShift(doctor3, date1, hospital.morning);
-
-	    // 2️⃣ دکتر چهارم اورژانس - صبح
-	    // باید رد شود
-	    hospital.setDocShift(doctor4, date1, hospital.morning);
-
-
-	    // 3️⃣ دکتر چهارم اورژانس - عصر
-	    // باید قبول شود
-	    hospital.setDocShift(doctor4, date1, hospital.evening);
-
-
-	    // 4️⃣ سه دکتر کلینیک - صبح همان روز
-	    hospital.setDocShift(doctor5, date1, hospital.morning);
-	    hospital.setDocShift(doctor6, date1, hospital.morning);
-	    hospital.setDocShift(doctor7, date1, hospital.morning);
-
-
-	    // 5️⃣ دکتر چهارم کلینیک - صبح
-	    // باید رد شود
-	    hospital.setDocShift(doctor8, date1, hospital.morning);
-
-
-	    // 6️⃣ دکتر کلینیک - شب
-	    // باید رد شود
-	    hospital.setDocShift(doctor9, date1, hospital.night);
-
-
-	    // 7️⃣ همان دکتر کلینیک در روز بعد
-	    // باید قبول شود
-	    hospital.setDocShift(doctor9, date2, hospital.morning);
-
-
-	    // 8️⃣ doctor4 یک شیفت دوم در همان روز
-	    // باید قبول شود
-	    hospital.setDocShift(doctor4, date1, hospital.night);
-
-
-	    // 9️⃣ doctor4 شیفت سوم در همان روز
-	    // باید رد شود
-	    hospital.setDocShift(doctor4, date1, hospital.morning);
+	    System.out.println(result);
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
 	
 }
 
