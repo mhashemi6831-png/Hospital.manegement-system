@@ -1,18 +1,18 @@
 
 public class Doctor extends Person {
 	
-	private int medicalLicenseNumber;
+	private String medicalLicenseNumber;
 	private String specialty;
 	private String workShift;
 	
-	public Doctor (String name, int id, int age, int phoneNumber, String address,int medicalLicenseNumber,String specialty){
+	public Doctor (String name, String id, int age, String phoneNumber, String address,String medicalLicenseNumber,String specialty){
 		super(name,id,age,phoneNumber,address);
 		this.medicalLicenseNumber=medicalLicenseNumber;
 		this.specialty=specialty;
 	}
 
 	
-	public void setMedicalLicenseNumber(int medicalLicenseNumber) {
+	public void setMedicalLicenseNumber(String medicalLicenseNumber) {
 		this.medicalLicenseNumber=medicalLicenseNumber;
 	}
 		public void setSpecialty(String specialty) {
@@ -22,7 +22,7 @@ public class Doctor extends Person {
 		this.workShift=workShift;
 	}
 	
-	public int getMedicalLicenseNumber() {
+	public String getMedicalLicenseNumber() {
 		return medicalLicenseNumber;
 	}
 		public String getSpecialty() {
