@@ -9,15 +9,19 @@ public class Hospital {
 	private Department emergency;
 	private Department inPatientWard;
 	private Department spacialtyClinic;
+	private ArrayList <Bill> bills;
+	private BillingSystem billingSystem;
 	
 	
 		public Hospital() {
 		this.departments= new ArrayList<>();
 		this.appointments= new ArrayList<>();
+		this.bills= new ArrayList<>();
+		this.billingSystem=new BillingSystem();
 		
-		this.emergency = new Department ("Emergency", 3);
-		this.spacialtyClinic = new Department ("Spacialty Clinic",5 );
-		this.inPatientWard = new Department ("In Patient Ward", 5);
+		this.emergency = new Department ("Emergency", 3, 100000);
+		this.spacialtyClinic = new Department ("Spacialty Clinic",5, 10000);
+		this.inPatientWard = new Department ("In Patient Ward", 5, 100000);
 		
 		addDepartment(emergency);
 		addDepartment(spacialtyClinic);
@@ -55,7 +59,7 @@ public class Hospital {
 		inPatientWard.addDoctor(doctor11);
 	}
 	
-	
+		
 		public Department getSpacialtyClinic() {
 		    return spacialtyClinic;
 		}
@@ -77,6 +81,10 @@ public class Hospital {
 		departments.add(department);
 	}
  	public void admit (Patient patient, Doctor doctor) {
+ 		if(inPatientWard.getCurrentPatients()<inPatientWard.getCapacity()) {
+ 			System.out.println("ظرفیت بخش تکمیل است.");
+ 			return;
+ 		}
  		if(countDocPatients(doctor)==1) {
  			System.out.println(".است تکمیل موردنظر پزشک بیماران ظرفیت");
  			return;
@@ -85,28 +93,62 @@ public class Hospital {
  		appointment.setAppointmentStatus("شد پذیرش.");
  		appointments.add(appointment);
  		inPatientWard.addPatient(patient);
+ 		createBill(patient,inPatientWard);
  	}
  	public void emergency(Patient patient, Doctor doctor) {
- 		if(countDocEmPatients(doctor)==1) {
- 			System.out.println(".است تکمیل روز این در موردنظر پزشک بیماران ظرفیت");
+ 		Appointment appointment;
+ 		if(emergency.getCurrentPatients()<emergency.getCapacity()) {
+ 			
+ 			if(countDocEmPatients(doctor)==1) {
+ 	 			System.out.println(".است تکمیل موردنظر پزشک بیماران ظرفیت");
+ 	 			return;
+ 	 		}
+ 			
+ 			 appointment= new Appointment(patient, doctor,emergency, LocalDate.now(), LocalTime.now());
+ 			appointment.setAppointmentStatus("اورژانسی");
+ 			appointments.add(appointment);
+ 	 		emergency.addPatient(patient);
+ 	 		createBill(patient, emergency);
+ 	 		return;
+ 		}
+ 		
+ 		if(inPatientWard.getCurrentPatients()<inPatientWard.getCapacity()) {
+ 			
+ 			if(countDocPatients(doctor)==1) {
+ 	 			System.out.println(".است تکمیل موردنظر پزشک بیماران ظرفیت");
+ 	 			return;
+ 	 		}
+ 			
+ 			appointment= new Appointment(patient, doctor,inPatientWard, LocalDate.now(), LocalTime.now());
+ 			appointment.setAppointmentStatus("اورژانسی");
+ 			appointments.add(appointment);
+ 			inPatientWard.addPatient(patient);
+ 			createBill(patient, emergency);
  			return;
  		}
- 		Appointment appointment= new Appointment(patient, doctor,emergency, LocalDate.now(), LocalTime.now());
- 		appointment.setAppointmentStatus("اورژانسی");
- 		appointments.add(appointment);
- 		emergency.addPatient(patient);
+ 		
+ 		System.out.println("هشدار وضعیت بحرانی: ظرفیت بخش ها تکمیل است و بیمار اورژانسی جدید وارد شد.");
+ 		appointment= new Appointment(patient, doctor,emergency, LocalDate.now(), LocalTime.now());
+ 		appointment.setAppointmentStatus(" خازج از ظرفیت اورژانسی");
+			appointments.add(appointment);
+			createBill(patient, emergency);
  	}
  	public void disCharge (Patient patient, Department department) {
+ 		if (department.getCurrentPatients()==0) {
+ 			System.out.println("!است خالی بخش");
+ 			return;
+ 		}
  		department.removePatient(patient);
  		for(int i=0; i<appointments.size(); i++) {
  			Appointment a= appointments.get(i);
  			if(a.getPatient()==patient && a.getDepartment()==department) {
  				a.setAppointmentStatus(".شد ترخیص");
+ 				
  			}
  		}
  		if (department.getCurrentPatients()==0) {
  			System.out.println("شد تخلیه کامل طور به بخش.");
- 			//prize
+ 			billingSystem.addDepartmentReward(department);
  		}
  	}
  	public void visit(Patient patient, Doctor doctor, LocalDate date, LocalTime time) {
@@ -125,9 +167,11 @@ public class Hospital {
  			Appointment appointment= new Appointment(patient, doctor,spacialtyClinic, date, time);
  			appointments.add(appointment);
  			spacialtyClinic.addPatient(patient);
+ 			createBill(patient, spacialtyClinic);
  	}
  	public void completeVisit(Appointment appointment) {
  		appointment.setAppointmentStatus(".شد ویزیت");
+ 		appointment.getDepartment().removePatient(appointment.getPatient());
  	}
 	public void removeDeprtmenyts(Department department) {
 		departments.remove(department);
@@ -203,6 +247,43 @@ public class Hospital {
 		}
 		return count;
 	}
-	
-	
+	public Bill createBill(Patient patient, Department department) {
+		Bill bill= new Bill (patient, department);
+		bills.add(bill);
+		addDepartmentCost(bill);
+		return bill;
+	}
+	public void addDepartmentCost(Bill bill) {
+		if(bill.getDepartment()== inPatientWard) {
+			bill.addCost("اتاق:", 400000);
+			bill.addCost("دارو:", 500000);
+			bill.addCost("تغذیه:", 500000);
+			bill.addCost("خدمات سایر:", 300000);
+		}else if(bill.getDepartment()== emergency) {
+			bill.addCost("اورژانسی خدمات:", 500000);
+			bill.addCost("دارو:",400000 );
+		}else if(bill.getDepartment()== spacialtyClinic) {
+			bill.addCost("ویزیت", 400000);
+		}
+	}
+	public void payBill(Bill bill) {
+		if(bill.getPaymentStatus().equals("شد پرداخت.")) {
+			System.out.println("است شده پرداخت موردنظر حساب صورت.");
+			return;
+		}
+		bill.setPaymentStatus("شد پرداخت.");
+		billingSystem.addIncome(bill);
+		addDepartmentIncome(bill);
+	}
+	public void addDepartmentIncome(Bill bill) {
+		if(bill.getDepartment()==emergency) {
+			billingSystem.addEmergencyIncome(bill);
+		}
+		else if(bill.getDepartment()==spacialtyClinic) {
+			billingSystem.addSpacialtyIncome(bill);
+		}
+		else if(bill.getDepartment()==inPatientWard) {
+			billingSystem.addInPatientWardIncome(bill);
+		}
+	}
 }

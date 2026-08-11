@@ -5,12 +5,15 @@ public class Department {
 	private String departmentName;
 	private int capacity;
 	private int currentPatients;
+	private int budget;
+	
 	private ArrayList <Doctor> doctors;
 	private ArrayList <Patient> patients;
 
-	public Department (String departmentName,int capacity) {
+	public Department (String departmentName,int capacity,int budget) {
 		this.departmentName =departmentName;
 		this.capacity=capacity;
+		this.budget=budget;
 		this.doctors=new ArrayList<> ();
 		this.patients=new ArrayList<> ();
 	}
@@ -29,6 +32,9 @@ public class Department {
 	}
 	public int getCurrentPatients() {
 		return currentPatients;
+	}
+	public int getBudget() {
+		return budget;
 	}
 	public ArrayList<Doctor> getDoctorsList(){
 		return doctors;
@@ -73,6 +79,9 @@ public class Department {
 			System.out.println("ندارد وجود بخش این در بیمار این.");
 		}
 		
+	}
+	public void addBudget(int amount) {
+		budget+=amount;
 	}
 	
 	

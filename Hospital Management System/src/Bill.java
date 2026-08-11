@@ -8,10 +8,21 @@ public class Bill {
 	private int amount;
 	private String paymentStatus;
 	private final int baseCost=100000;
+	private Department department;
 	
 	private ArrayList<String> costTitles;
 	private ArrayList<Integer> costs;
 	
+	
+	public Bill (Patient patient,Department department) {
+		this.billid=nextid++;
+		this.patient=patient;
+		this.department= department;
+		this.amount=baseCost;
+		this.paymentStatus="نشده پرداخت.";
+		this.costTitles= new ArrayList<>();
+		this.costs= new ArrayList<>();
+	}
 	
 	public void setPaymentStatus(String paymentStatus) {
 		this.paymentStatus=paymentStatus;
@@ -23,6 +34,9 @@ public class Bill {
 	public Patient getPatient() {
 		return patient;
 	}
+	public Department getDepartment() {
+		return department;
+	}
 	public int getAmount() {
 		return amount;
 	}
@@ -30,14 +44,6 @@ public class Bill {
 		return paymentStatus;
 	}
 	
-	public Bill (Patient patient) {
-		this.billid=nextid++;
-		this.patient=patient;
-		this.amount=baseCost;
-		this.paymentStatus="نشده پرداخت.";
-		this.costTitles= new ArrayList<>();
-		this.costs= new ArrayList<>();
-	}
 	
 	
 	public void addCost(String title, int cost) {
@@ -48,12 +54,14 @@ public class Bill {
 	public void showBill() {
 		System.out.println("حساب صورت شماره:"+billid);
 		System.out.println("بیمار نام:"+patient.getName());
+		System.out.println(":بخش"+department.getDepartmentName());
 		System.out.println("نهایی مبلغ:"+amount);
 		System.out.println("پرداخت وضعیت:"+paymentStatus);
 	}
 	public void showDetaileBill() {
 		System.out.println("حساب صورت شماره:"+billid);
 		System.out.println("بیمار نام:"+patient.getName());
+		System.out.println(":بخش"+department.getDepartmentName());
 		System.out.println(" حساب صورت جزئیات:");
 		System.out.println("پذیرش: "+baseCost);
 		for (int i=0;i<costTitles.size();i++) {
