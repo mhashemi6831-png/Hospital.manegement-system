@@ -1,26 +1,28 @@
 
 public class Patient extends Person {
 
-	private int patientid;
-	private String bloodtype;
+	private String patientId;
+	private String bloodType;
 	private String currentCondition;
 	private String medicalInformation;
-	private int emergencyPhoneNumber;
+	private String emergencyPhoneNumber;
+	private static int nextId=1;
 	
-	public Patient(String name, int id, int age, int phoneNumber, String address,int patientid, String bloodtype, String currentCondition, String medicalInformation,int emergencyPhoneNumber) {
+	public Patient(String name, String id, int age, String phoneNumber, String address, String bloodType, String currentCondition, String medicalInformation,String emergencyPhoneNumber) {
 		super (name, id, age,phoneNumber,address);
-		this.patientid=patientid;
-		this.bloodtype=bloodtype;
+		this.patientId="P"+String.format("%03d", nextId++);
+		this.bloodType=bloodType;
 		this.currentCondition=currentCondition;
 		this.medicalInformation=medicalInformation;
 		this.emergencyPhoneNumber=emergencyPhoneNumber;
 	}
 	
-	public void setPatientid(int patientid) {
-		this.patientid=patientid;
+	
+	public void setPatientId(String patientId) {
+		this.patientId=patientId;
 	}
-	public void setBloodtype(String bloodtype) {
-		this.bloodtype=bloodtype;
+	public void setBloodType(String bloodType) {
+		this.bloodType=bloodType;
 	}
 	public void setCurrentCondition(String currentCondition) {
 		this.currentCondition=currentCondition;
@@ -28,15 +30,15 @@ public class Patient extends Person {
 	public void setMedicalInformation(String medicalInformation){
 		this.medicalInformation=medicalInformation;
 	}
-	public void setEmergencyPhoneNumber(int emergencyPhoneNumber) {
+	public void setEmergencyPhoneNumber(String emergencyPhoneNumber) {
 		this.emergencyPhoneNumber=emergencyPhoneNumber;
 	}
 	
-	public int getPatientid() {
-		return patientid;
+	public String getPatientId() {
+		return patientId;
 	}
-	public String getBloodtype() {
-		return bloodtype;
+	public String getBloodType() {
+		return bloodType;
 	}
 	public String getCurrentCondition() {
 		return currentCondition;
@@ -44,7 +46,7 @@ public class Patient extends Person {
 	public String getMedicalInformation(){
 		return medicalInformation;
 	}
-	public int getEmergencyPhoneNumber() {
+	public String getEmergencyPhoneNumber() {
 		return emergencyPhoneNumber;
 	}
 	
@@ -54,9 +56,9 @@ public class Patient extends Person {
 		System.out.println("بیمار اطلاعات:");
 		System.out.println("نام:"+getName());
 		System.out.println("سن:"+getAge());
-		System.out.println("ملی کد:"+getid());
-		System.out.println("بیمار: شماره"+patientid);
-		System.out.println("خونی گروه:"+bloodtype);
+		System.out.println("ملی کد:"+getId());
+		System.out.println("بیمار: شماره"+patientId);
+		System.out.println("خونی گروه:"+bloodType);
 		System.out.println("پزشکی اطلاعات:"+medicalInformation);
 		System.out.println("تلفن شماره:"+getPhoneNumber());
 		System.out.println("آدرس:"+getAddress());
@@ -66,9 +68,15 @@ public class Patient extends Person {
 		System.out.println("بیمار اطلاعات:");
 		System.out.println("نام:"+getName());
 		System.out.println("سن:"+getAge());
-		System.out.println("بیمار: شماره"+patientid);
-		System.out.println("خونی گروه:"+bloodtype);
+		System.out.println("بیمار: شماره"+patientId);
+		System.out.println("خونی گروه:"+bloodType);
 		System.out.println("پزشکی اطلاعات:"+medicalInformation);
+		System.out.println("شرح حال:" +currentCondition);
+	}
+	public void showContactInformation() {
+		System.out.println("اطلاعات تماس");
+		System.out.println("شماره تماس:" +getPhoneNumber());
+		System.out.println("شماره تماس اضطراری:" +emergencyPhoneNumber);
 	}
 	
 }
