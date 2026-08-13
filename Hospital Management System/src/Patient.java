@@ -10,11 +10,11 @@ public class Patient extends Person {
 	
 	public Patient(String name, String id, int age, String phoneNumber, String address, String bloodType, String currentCondition, String medicalInformation,String emergencyPhoneNumber) {
 		super (name, id, age,phoneNumber,address);
-		this.patientId="P"+String.format("%03d", nextId++);
-		this.bloodType=bloodType;
-		this.currentCondition=currentCondition;
-		this.medicalInformation=medicalInformation;
-		this.emergencyPhoneNumber=emergencyPhoneNumber;
+		this.patientId= "P"+String.format("%03d", nextId++);
+		this.bloodType= bloodType;
+		this.currentCondition= currentCondition;
+		this.medicalInformation= medicalInformation;
+		this.emergencyPhoneNumber= emergencyPhoneNumber;
 	}
 	
 	
@@ -77,6 +77,9 @@ public class Patient extends Person {
 		System.out.println("اطلاعات تماس");
 		System.out.println("شماره تماس:" +getPhoneNumber());
 		System.out.println("شماره تماس اضطراری:" +emergencyPhoneNumber);
+	}
+	public static void setNextId(int nextId) {
+	    Patient.nextId = nextId;
 	}
 	
 }

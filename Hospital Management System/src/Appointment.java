@@ -3,8 +3,8 @@ import java.time.LocalTime;
 
 public class Appointment {
 	
-	private int appointmentid;
-	private static int nextid=1;
+	private String appointmentId;
+	private static int nextId=1;
 	private Patient patient;
 	private Doctor doctor;
 	private String appointmentStatus;
@@ -13,7 +13,7 @@ public class Appointment {
 	private Department department;
 	
 	public Appointment (Patient patient, Doctor doctor,Department department,LocalDate appointmentDate,  LocalTime appointmentTime) {
-		this.appointmentid = nextid++;
+		this.appointmentId ="A" +String.format("%03d", nextId++);
 		this.patient=patient;
 		this.doctor=doctor;
 		this.department=department;
@@ -30,6 +30,9 @@ public class Appointment {
 	}
 	public void setAppointmentTime(LocalTime appointmentTime) {
 		this.appointmentTime=appointmentTime;
+	}
+	public void setAppointmentId(String appointmentId) {
+		this.appointmentId= appointmentId;
 	}
 	
 	public Patient getPatient() {
@@ -50,16 +53,21 @@ public class Appointment {
 	public LocalTime getAppointmentTime() {
 		return appointmentTime;
 	}
-	public int getAppointmentid() {
-		return appointmentid;
+	public String getAppointmentId() {
+		return appointmentId;
 	}
 	
 	
 	public void showAppointmentInformation() {
-		System.out.println("نوبت شماره:"+appointmentid);
+		System.out.println("نوبت شماره:"+appointmentId);
 		System.out.println("بیمار نام:"+patient.getName() );
 		System.out.println("دکتر نام:"+doctor.getName());
 		System.out.println("نوبت زمان:"+appointmentDate +","+appointmentTime);
 		System.out.println("وضعیت:"+appointmentStatus);
 	}
+	public static void setNextId(int nextId) {
+	    Appointment.nextId = nextId;
+	}
+	
+	
 }
