@@ -2,7 +2,7 @@ import java.util.ArrayList;
 
 public class Bill {
 	
-	private int billid;
+	private String billId;
 	private static int nextid=1;
 	private Patient patient;
 	private int amount;
@@ -15,7 +15,7 @@ public class Bill {
 	
 	
 	public Bill (Patient patient,Department department) {
-		this.billid=nextid++;
+		this.billId="B" +String.format("%03d", nextid++);
 		this.patient=patient;
 		this.department= department;
 		this.amount=baseCost;
@@ -27,9 +27,15 @@ public class Bill {
 	public void setPaymentStatus(String paymentStatus) {
 		this.paymentStatus=paymentStatus;
 	}
+	public void setBillId(String billId) {
+		this.billId=billId;
+	}
+	public static void setNextid(int nextid) {
+		Bill.nextid=nextid;
+	}
 	
-	public int getBillid() {
-		return billid;
+	public String getBillId() {
+		return billId;
 	}
 	public Patient getPatient() {
 		return patient;
@@ -52,14 +58,14 @@ public class Bill {
 		amount+=cost;
 	}
 	public void showBill() {
-		System.out.println("حساب صورت شماره:"+billid);
+		System.out.println("حساب صورت شماره:"+billId);
 		System.out.println("بیمار نام:"+patient.getName());
 		System.out.println(":بخش"+department.getDepartmentName());
 		System.out.println("نهایی مبلغ:"+amount);
 		System.out.println("پرداخت وضعیت:"+paymentStatus);
 	}
 	public void showDetaileBill() {
-		System.out.println("حساب صورت شماره:"+billid);
+		System.out.println("حساب صورت شماره:"+billId);
 		System.out.println("بیمار نام:"+patient.getName());
 		System.out.println(":بخش"+department.getDepartmentName());
 		System.out.println(" حساب صورت جزئیات:");
