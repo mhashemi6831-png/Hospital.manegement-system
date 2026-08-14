@@ -1,3 +1,4 @@
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Bill {
@@ -9,6 +10,7 @@ public class Bill {
 	private String paymentStatus;
 	private final int baseCost=100000;
 	private Department department;
+	private LocalDate paymentDay;
 	
 	private ArrayList<String> costTitles;
 	private ArrayList<Integer> costs;
@@ -24,6 +26,7 @@ public class Bill {
 		this.costs= new ArrayList<>();
 	}
 	
+	
 	public void setPaymentStatus(String paymentStatus) {
 		this.paymentStatus=paymentStatus;
 	}
@@ -33,10 +36,11 @@ public class Bill {
 	public static void setNextid(int nextid) {
 		Bill.nextid=nextid;
 	}
-	
-	public String getBillId() {
-		return billId;
+	public void setPaymentDay(LocalDate paymentDay) {
+		this.paymentDay=paymentDay;
 	}
+	
+	
 	public Patient getPatient() {
 		return patient;
 	}
@@ -49,9 +53,14 @@ public class Bill {
 	public String getPaymentStatus() {
 		return paymentStatus;
 	}
+	public LocalDate getPaymentDay() {
+		return paymentDay;
+	}
 	
 	
-	
+	public void addBill(Bill bill) {
+		bill.addBill(bill);
+	}
 	public void addCost(String title, int cost) {
 		costTitles.add(title);
 		costs.add(cost);
@@ -60,7 +69,7 @@ public class Bill {
 	public void showBill() {
 		System.out.println("حساب صورت شماره:"+billId);
 		System.out.println("بیمار نام:"+patient.getName());
-		System.out.println(":بخش"+department.getDepartmentName());
+		System.out.println("بخش:"+department.getDepartmentName());
 		System.out.println("نهایی مبلغ:"+amount);
 		System.out.println("پرداخت وضعیت:"+paymentStatus);
 	}
