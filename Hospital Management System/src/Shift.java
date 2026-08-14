@@ -24,6 +24,10 @@ public class Shift {
 	}
 	
 	
+	public void setShiftId(String shiftId) {
+		this.shiftId=shiftId;
+	}
+	
 	public String getShiftName() {
 		return shiftName;
 	}
@@ -41,6 +45,11 @@ public class Shift {
 	}
 	public String getShiftId() {
 		return shiftId;
+	}
+	public void showShiftInformation() {
+		System.out.println(shiftName);
+		System.out.println(doctor);
+		
 	}
 	
 }

@@ -39,7 +39,9 @@ public class Bill {
 	public void setPaymentDay(LocalDate paymentDay) {
 		this.paymentDay=paymentDay;
 	}
-	
+	public void setAmount(int amount) {
+		this.amount= amount;
+	}
 	
 	public Patient getPatient() {
 		return patient;
@@ -56,7 +58,9 @@ public class Bill {
 	public LocalDate getPaymentDay() {
 		return paymentDay;
 	}
-	
+	public String getBillId() {
+		return billId;
+	}
 	
 	public void addBill(Bill bill) {
 		bill.addBill(bill);

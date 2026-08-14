@@ -33,6 +33,9 @@ public class Patient extends Person {
 	public void setEmergencyPhoneNumber(String emergencyPhoneNumber) {
 		this.emergencyPhoneNumber=emergencyPhoneNumber;
 	}
+	public static void setNextId(int nextId) {
+	    Patient.nextId = nextId;
+	}
 	
 	public String getPatientId() {
 		return patientId;
@@ -53,11 +56,11 @@ public class Patient extends Person {
 	
 	@Override
 	public void showInformation(){
-		System.out.println("بیمار اطلاعات:");
+		System.out.println("بیمار اطلاعات");
 		System.out.println("نام:"+getName());
 		System.out.println("سن:"+getAge());
 		System.out.println("ملی کد:"+getId());
-		System.out.println("بیمار: شماره"+patientId);
+		System.out.println("بیمار شماره:"+patientId);
 		System.out.println("خونی گروه:"+bloodType);
 		System.out.println("پزشکی اطلاعات:"+medicalInformation);
 		System.out.println("تلفن شماره:"+getPhoneNumber());
@@ -65,21 +68,19 @@ public class Patient extends Person {
 		System.out.println("اضطراری شماره:"+emergencyPhoneNumber);
 	}
 	public void showMedicalInformation() {
-		System.out.println("بیمار اطلاعات:");
+		System.out.println("بیمار اطلاعات");
 		System.out.println("نام:"+getName());
 		System.out.println("سن:"+getAge());
-		System.out.println("بیمار: شماره"+patientId);
+		System.out.println("بیمار شماره:"+patientId);
 		System.out.println("خونی گروه:"+bloodType);
 		System.out.println("پزشکی اطلاعات:"+medicalInformation);
 		System.out.println("شرح حال:" +currentCondition);
 	}
 	public void showContactInformation() {
-		System.out.println("اطلاعات تماس");
-		System.out.println("شماره تماس:" +getPhoneNumber());
-		System.out.println("شماره تماس اضطراری:" +emergencyPhoneNumber);
+		System.out.println("تماس اطلاعات");
+		System.out.println("تماس شماره:" +getPhoneNumber());
+		System.out.println("اضطراری تماس شماره:" +emergencyPhoneNumber);
 	}
-	public static void setNextId(int nextId) {
-	    Patient.nextId = nextId;
-	}
+	
 	
 }

@@ -1,4 +1,6 @@
 import java.sql.*;
+import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class AppointmentDAO {
 	
@@ -36,4 +38,104 @@ public class AppointmentDAO {
             return false;
         }
     }
+    public Appointment findAppointmentById(String appointmentId) {
+        String sql = "SELECT * FROM Appointment WHERE appointmentId=?";
+        try (Connection connection = DatabaseConnection.getConnection();PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, appointmentId);
+            
+            try (ResultSet result = statement.executeQuery()) {
+            	
+                if (result.next()) {
+                    Patient patient = new PatientDAO().findPatientById(result.getString("patientId"));
+                    Doctor doctor = new DoctorDAO().findDoctorById(result.getString("doctorId"));
+                    Department department = new DepartmentDAO().findDepartmentByName(result.getString("departmentName"));
+
+                    if (patient == null || doctor == null || department == null) {
+                        return null;
+                    }
+                    Appointment appointment = new Appointment(patient,doctor,department,result.getDate("appointmentDate").toLocalDate(),result.getTime("appointmentTime").toLocalTime());
+                    appointment.setAppointmentId(result.getString("appointmentId"));appointment.setAppointmentStatus(result.getString("appointmentStatus"));
+                    return appointment;
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+    public ArrayList<Appointment> getAllAppointments() {
+        ArrayList<Appointment> appointments = new ArrayList<>();
+        String sql = "SELECT * FROM Appointment";
+
+        try (Connection connection = DatabaseConnection.getConnection();PreparedStatement statement = connection.prepareStatement(sql);ResultSet result = statement.executeQuery()) {
+
+            while (result.next()) {Patient patient = new PatientDAO().findPatientById(result.getString("patientId"));
+                Doctor doctor = new DoctorDAO().findDoctorById(result.getString("doctorId"));
+                Department department = new DepartmentDAO().findDepartmentByName(result.getString("departmentName"));
+
+                if (patient != null && doctor != null && department != null) {
+                    Appointment appointment = new Appointment(patient,doctor,department,result.getDate("appointmentDate").toLocalDate(),result.getTime("appointmentTime").toLocalTime());
+                    appointment.setAppointmentId(result.getString("appointmentId"));
+                    appointment.setAppointmentStatus(result.getString("appointmentStatus"));
+                    appointments.add(appointment);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return appointments;
+    }
+    public ArrayList<Appointment> getAppointmentsByDoctor(Doctor doctor, LocalDate date) {
+        ArrayList<Appointment> appointments = new ArrayList<>();
+        String sql = "SELECT * FROM Appointment WHERE doctorId=? AND appointmentDate=?";
+
+        try (Connection connection = DatabaseConnection.getConnection();PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, doctor.getId());
+            statement.setDate(2, Date.valueOf(date));
+
+            try (ResultSet result = statement.executeQuery()) {
+                while (result.next()) {
+                    Patient patient = new PatientDAO().findPatientById(result.getString("patientId"));
+                    Department department = new DepartmentDAO().findDepartmentByName(result.getString("departmentName"));
+
+                    if (patient != null && department != null) {Appointment appointment = new Appointment(patient,doctor,department,result.getDate("appointmentDate").toLocalDate(),result.getTime("appointmentTime").toLocalTime());
+                        appointment.setAppointmentId(result.getString("appointmentId"));
+                        appointment.setAppointmentStatus(result.getString("appointmentStatus"));
+                        appointments.add(appointment);
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return appointments;
+    }
+    public ArrayList<Appointment> getAppointmentsByDate(LocalDate date) {
+        ArrayList<Appointment> appointments = new ArrayList<>();
+        String sql = "SELECT * FROM Appointment WHERE appointmentDate=?";
+
+        try (Connection connection = DatabaseConnection.getConnection();PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setDate(1, Date.valueOf(date));
+
+            try (ResultSet result = statement.executeQuery()) {
+
+                while (result.next()) {
+                    Patient patient = new PatientDAO().findPatientById(result.getString("patientId"));
+                    Doctor doctor = new DoctorDAO().findDoctorById(result.getString("doctorId"));
+                    Department department = new DepartmentDAO().findDepartmentByName(result.getString("departmentName"));
+
+                    if (patient != null && doctor != null && department != null) {Appointment appointment = new Appointment(patient,doctor,department,result.getDate("appointmentDate").toLocalDate(),result.getTime("appointmentTime").toLocalTime());
+                        appointment.setAppointmentId(result.getString("appointmentId"));
+                        appointment.setAppointmentStatus(result.getString("appointmentStatus"));
+                        appointments.add(appointment);
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return appointments;
+    }
+    
+    
 }

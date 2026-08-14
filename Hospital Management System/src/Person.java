@@ -2,54 +2,58 @@
 public class Person {
 	
 	private String name;
-	private int id;
+	private String id;
 	private int age;
-	private int phoneNumber;
+	private String phoneNumber;
 	private String address;
 	
-	Person (String name, int id, int age, int phoneNumber, String address){
-		this.name=name;
-		this.id=id;
-		this.age=age;
-		this.phoneNumber=phoneNumber;
-		this.address=address;
+	public Person (String name, String id, int age, String phoneNumber, String address){
+		this.name= name;
+		this.id= id;
+		this.age= age;
+		this.phoneNumber= phoneNumber;
+		this.address= address;
 	}
 	
-	public void SetName(String name){
-		this.name=name;
+	public void setName(String name) {
+		this.name= name;
 	}
-	public void Setid(int id){
-		this.id=id;
+	public void setId(String id) {
+		this.id= id;
 	}
-	public void SetAge(int age){
-		this.age=age;
+	public void setAge(int age) {
+		this.age= age;
 	}
-	public void SetPhoneNumber(int phoneNumber){
-		this.phoneNumber=phoneNumber;
+	public void setPhoneNumber(String phoneNumber) {
+		this.phoneNumber= phoneNumber;
 	}
-	public void SetAddress(String address){
-		this.address=address;
+	public void setAddress(String address) {
+		this.address= address;
 	}
 	
-	public String getName(){
+	public String getName() {
 		return name;
 	}
-	public int getid(){
+	public String getId() {
 		return id;
 	}
-	public int getAge(){
+	public int getAge() {
 		return age;
 	}
-	public int getPhoneNumber(){
+	public String getPhoneNumber() {
 		return phoneNumber;
 	}
-	public String getAddress(){
+	public String getAddress() {
 		return address;
 	}
-	
-	
+
 	public void showInformation() {
-		System.out.println("مربوطه اطلاعات ");
+		System.out.println("شخصی اطلاعات");
+		System.out.println("خانوادگی نام و نام:" +name);
+		System.out.println("ملی کد:" +id);
+		System.out.println("سن:" +age);
+		System.out.println("تماس شماره:" +phoneNumber);
+		System.out.println("آدرس:" +address);
 	}
 	
 }

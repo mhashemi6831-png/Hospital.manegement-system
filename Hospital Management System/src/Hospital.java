@@ -16,73 +16,99 @@ public class Hospital {
 	private Shift night;
 	
 	
-		public Hospital() {
+	public Hospital() {
 		
 			this.departments= new ArrayList<>();
 			this.appointments= new ArrayList<>();
 			this.billingSystem=new BillingSystem();
+			this.billingSystem.laodBills();
 			this.shifts=new ArrayList<>();
-		
-			this.emergency = new Department ("Emergency",10, 100000);
-			this.spacialtyClinic = new Department ("Spacialty Clinic",15, 10000);
-			this.inPatientWard = new Department ("In Patient Ward",20, 100000);
-		
-			addDepartment(emergency);
-			addDepartment(spacialtyClinic);
-			addDepartment(inPatientWard);
-			
-			
 			this.morning=new Shift("صبح",null,null,LocalTime.of(8, 00),LocalTime.of(16, 00));
 			this.evening=new Shift("عصر",null,null,LocalTime.of(16, 00),LocalTime.of(00, 00));
 			this.night=new Shift("شب",null,null,LocalTime.of(00, 00),LocalTime.of(8, 00));
 			
+			HospitalDAO hospitalDAO= new HospitalDAO();
+			hospitalDAO.loadDepartments(this);
+			hospitalDAO.loadAppointments(this);
+			hospitalDAO.loadBiliingSystem(this);
+			hospitalDAO.loadShifts(this);
+			
+			
+			
 		}
 	
-		
-		public Department getSpacialtyClinic() {
+	
+	public void setDepartments(ArrayList<Department> departments) {
+		this.departments=departments;
+	}
+	public void setAppointments( ArrayList<Appointment> appointments) {
+		this.appointments=appointments;
+	}
+	public void setShifts(ArrayList<Shift> shifts) {
+		this.shifts=shifts;
+	}
+	public void setEmergency( Department emergency) {
+		this.emergency= emergency;
+	}
+	public void setInPatientWard(Department inPatientWard) {
+		this.inPatientWard= inPatientWard;
+	}
+	public void setSpacialtyClinic(Department spacialtyClinic) {
+		this.spacialtyClinic= spacialtyClinic;
+	}
+	
+	public Department getSpacialtyClinic() {
 		    return spacialtyClinic;
 		}
-		public Department getInPatientWard() {
+	public Department getInPatientWard() {
 		    return inPatientWard;
 		}
-		public Department getEmergency() {
+	public Department getEmergency() {
 		    return emergency;
 		}	
-	
 	public ArrayList<Department> getDepartments(){
 		return departments;
 	}
 	public ArrayList<Appointment> getAppoinments(){
 		return appointments;
 	}
+	public BillingSystem getBillingSystem() {
+		return billingSystem;
+	}
+	
 	
  	public void addDepartment(Department department) { 
 		departments.add(department);
 	}
  	public void admit (Patient patient, Doctor doctor) {
+ 		
  		if(inPatientWard.getCurrentPatients()==inPatientWard.getCapacity()) {
  			System.out.println("ظرفیت بخش تکمیل است.");
  			return;
  		}
+ 		
  		if(countDocPatients(doctor)==1) {
  			System.out.println(".است تکمیل موردنظر پزشک بیماران ظرفیت");
  			return;
  		}
+ 		
  		if(inPatientWard.hasPatient(patient)) {
- 			System.out.println("این بیمار در بخش بستری است.");
+ 			System.out.println("بیمار قبلا در بخش ثبت شده است.");
  		}
+ 		
  		Appointment appointment= new Appointment(patient,doctor,inPatientWard,LocalDate.now(), LocalTime.now());
  		appointment.setAppointmentStatus("شد پذیرش.");
  		appointments.add(appointment);
  		inPatientWard.addPatient(patient);
- 		createBill(patient,inPatientWard);
+ 		billingSystem.createBill(patient,inPatientWard);
  	}
  	public void emergency(Patient patient, Doctor doctor) {
  		Appointment appointment;
+ 		
  		if(emergency.getCurrentPatients()<emergency.getCapacity()) {
  			
  			if(!checkDocShift(doctor,LocalDate.now(),LocalTime.now())) {
- 	 			System.out.println("دکتر موردنظر در اورژانس حضور ندارد.");
+ 	 			System.out.println("ندارد حضور اورژانس در موردنظر دکتر.");
  	 			return;
  			}
  			
@@ -95,10 +121,10 @@ public class Hospital {
  			appointment.setAppointmentStatus("اورژانسی");
  			appointments.add(appointment);
  	 		emergency.addPatient(patient);
- 	 		createBill(patient, emergency);
+ 	 		billingSystem.createBill(patient, emergency);
  	 		return;
  		}else {
- 			System.out.println("ظرفیت اورژانس تکمیل است؛ بیمار به بخش دیگر منتقل می شود.");
+ 			System.out.println(".شود می منتقل دیگر بخش به بیمار است نکمیل اورژانس ؛ظرفیت");
  		}
  		
  		if(inPatientWard.getCurrentPatients()<inPatientWard.getCapacity()) {
@@ -112,7 +138,7 @@ public class Hospital {
  			appointment.setAppointmentStatus("اورژانسی");
  			appointments.add(appointment);
  			inPatientWard.addPatient(patient);
- 			createBill(patient, emergency);
+ 			billingSystem.createBill(patient, emergency);
  			return;
  		}
  		
@@ -121,7 +147,7 @@ public class Hospital {
  		appointment.setAppointmentStatus(" خازج از ظرفیت اورژانسی");
 			appointments.add(appointment);
 			emergency.addPatient(patient);
-			createBill(patient, emergency);
+			billingSystem.createBill(patient, emergency);
  	}
  	public void disCharge (Patient patient, Department department) {
  		if (department.getCurrentPatients()==0) {
@@ -144,16 +170,16 @@ public class Hospital {
  	public void visit(Patient patient, Doctor doctor, LocalDate date, LocalTime time) {
  		
  		if(date.isBefore(LocalDate.now())) {
- 			System.out.println("تاریخ وارد شده نامتعبر است.");
+ 			System.out.println("است نامعتبر شده وارد تاریخ.");
  			return;
  		}
  		
  		if(LocalDate.now().equals(date) && time.isBefore(LocalTime.now())) {
- 			System.out.println("زمان وارد شده نامتعبر است.");
+ 			System.out.println("است نامعتبر شده وارد زمان.");
  			return;
  		}
  		if( !((!time.isBefore(LocalTime.of(8, 0)) && time.isBefore(LocalTime.of(11, 30))) || (!time.isBefore(LocalTime.of(16, 0)) && time.isBefore(LocalTime.of(19, 30)))) ) {
- 			System.out.println("زمان وارد شده نامتعبر است.");
+ 			System.out.println("است نامعتبر شده وارد زمان.");
  			return;
  		}
  		
@@ -162,7 +188,7 @@ public class Hospital {
  			return;
  		}
  		if(!checkDocShift(doctor,date,time)) {
- 			System.out.println("دکتر مورد نظر در این رمان در کلینیک حضور ندارد.");
+ 			System.out.println("ندارد حضور کلینیک در موردنظر زمان در دکنر.");
  			return;
  		}
  		if(countDocAppointments(doctor,date)==2) {
@@ -176,39 +202,28 @@ public class Hospital {
  			Appointment appointment= new Appointment(patient, doctor,spacialtyClinic, date, time);
  			appointments.add(appointment);
  			spacialtyClinic.addPatient(patient);
- 			createBill(patient, spacialtyClinic);
+ 			billingSystem.createBill(patient, spacialtyClinic);
  	}
  	public void completeVisit(String appointmentId) {
  		Appointment a= findAppointmentById(appointmentId);
  		
  		if(a==null) {
- 			System.out.println("نوبت موردنظر موجود نیست.");
+ 			System.out.println("نیست موجود موردنظر نوبت.");
  			return;
  		}
  		
  		a.setAppointmentStatus(".شد ویزیت");
  		a.getDepartment().removePatient(a.getPatient());
  	}
-	public void removeDeprtmenyts(Department department) {
-		departments.remove(department);
-	}
-	public void showDepartmentsn() {
+	public void showDepartmentsName() {
 		for(int i=0; i<departments.size(); i++) {
 			System.out.println(departments.get(i).getDepartmentName());
 		}
 	}
-	public void showDepartmentsInfo() {
+	public void showDepartmentsInformation() {
 		for(int i=0; i<departments.size(); i++) {
 			departments.get(i).showDepartmentInformation();
-		}
-	}
-	public void showDoctorsn() {
-		for(int i=0; i<departments.size(); i++) {
-			System.out.println("بخش:"+departments.get(i).getDepartmentName());
-			
-			for(int j=0; j<departments.get(i).getDoctorsList().size();j++){
-				System.out.println(departments.get(i).getDoctorsList().get(j).getName());
-			}
+			System.out.println("---------------");
 		}
 	}
 	public int countDocAppointments(Doctor doctor, LocalDate date) {
@@ -263,52 +278,11 @@ public class Hospital {
 		}
 		return count;
 	}
-	public Bill createBill(Patient patient, Department department) {
-		Bill bill= new Bill (patient, department);
-		billingSystem.addBill(bill);
-		addDepartmentCost(bill);
-		return bill;
-	}
-	public void addDepartmentCost(Bill bill) {
-		if(bill.getDepartment()== inPatientWard) {
-			bill.addCost("اتاق:", 400000);
-			bill.addCost("دارو:", 500000);
-			bill.addCost("تغذیه:", 500000);
-			bill.addCost("خدمات سایر:", 300000);
-		}else if(bill.getDepartment()== emergency) {
-			bill.addCost("اورژانسی خدمات:", 500000);
-			bill.addCost("دارو:",400000 );
-		}else if(bill.getDepartment()== spacialtyClinic) {
-			bill.addCost("ویزیت", 400000);
-		}
-	}
-	public void payBill(Bill bill) {
-		if(bill.getPaymentStatus().equals("شد پرداخت.")) {
-			System.out.println("است شده پرداخت موردنظر حساب صورت.");
-			return;
-		}
-		bill.setPaymentStatus("شد پرداخت.");
-		bill.setPaymentDay(LocalDate.now());
-		billingSystem.addIncome(bill);
-		addDepartmentIncome(bill);
-		bill.getDepartment().addBudget(bill.getAmount());
-	}
-	public void addDepartmentIncome(Bill bill) {
-		if(bill.getDepartment()==emergency) {
-			billingSystem.addEmergencyIncome(bill);
-		}
-		else if(bill.getDepartment()==spacialtyClinic) {
-			billingSystem.addSpacialtyIncome(bill);
-		}
-		else if(bill.getDepartment()==inPatientWard) {
-			billingSystem.addInPatientWardIncome(bill);
-		}
-	}
 	public void setDocShift(Doctor doctor, LocalDate date, Shift selectedShift) {
 		
 		if(selectedShift != morning && selectedShift != evening && selectedShift != night) {
 			
-			System.out.println("شیفت انتخاب شده معتبر نمی باشد.");
+			System.out.println("است معتبر نا شده انتخاب شیفت.");
 			return;
 		}
 		
@@ -324,7 +298,7 @@ public class Hospital {
 		}
 		
 		if(count==2) {
-			System.out.println("انتخاب شیفت برای دکتر مجاز نیست.");
+			System.out.println("نیست مجاز دکتر برای شیفت انتخاب.");
 			return;
 			}
 		
@@ -407,21 +381,6 @@ public class Hospital {
 	public void addAppointment(Appointment appointment) {
 		appointments.add(appointment);
 	}
-	public int getDailyIncome(LocalDate date) {
-		int dailyIncome=0;
-		
-		for(int i=0; i<billingSystem.getBills().size(); i++) {
-			Bill a= billingSystem.getBills().get(i);
-			
-			if(a.getPaymentStatus().equals("شد پرداخت.") && a.getPaymentDay()!=null && a.getPaymentDay().equals(date)) {
-				dailyIncome+=a.getAmount();
-			}
-		}
-		return dailyIncome;
-	}
-	public void showDailyIncome(LocalDate date) {
-		System.out.println("درآمد روز" +date+ ": " +getDailyIncome(date));
-	}
 	public Appointment findAppointmentById(String appointmentId) {
 		
 		for(int i=0; i<appointments.size(); i++) {
@@ -435,23 +394,23 @@ public class Hospital {
 	}
 	public void showAllPatients() {
 		System.out.println("بخش اورژانس:");
-		emergency.getPatientsList();
+		System.out.println(emergency.getPatientsList());
 		System.out.println("-----------------");
 		System.out.println("بخش بستری:");
-		inPatientWard.getPatientsList();
+		System.out.println(inPatientWard.getPatientsList());
 		System.out.println("-----------------");
 		System.out.println("کلینیک:");
-		spacialtyClinic.getPatientsList();
+		System.out.println(spacialtyClinic.getPatientsList());
 	}
 	public void showAllDoctors() {
 		System.out.println("بخش اورژانس:");
-		emergency.getDoctorsList();
+		System.out.println(emergency.getDoctorsList());
 		System.out.println("-----------------");
 		System.out.println("بخش بستری:");
-		inPatientWard.getDoctorsList();
+		System.out.println(inPatientWard.getDoctorsList());
 		System.out.println("-----------------");
 		System.out.println("کلینیک:");
-		spacialtyClinic.getDoctorsList();
+		System.out.println(spacialtyClinic.getDoctorsList());
 	}
 	public void showTodayAdmissions() {
 		LocalDate today= LocalDate.now();
@@ -484,13 +443,27 @@ public class Hospital {
 		}
 		
 	}
-	
-	
-	public static void main(String[] args) {
+	public void showShiftsByDate(LocalDate date) {
 		
-		
-		
+		for(int i=0; i<shifts.size(); i++) {
+			Shift a=shifts.get(i);
+			
+			if(a.getDate().equals(date) && emergency.getDoctorsList().contains(a.getDoctor())) {
+				System.out.println("اورژانس بخش");
+				a.showShiftInformation();
+				System.out.println(".................");
+			}
+			System.out.println("--------------------");
+			
+			if(a.getDate().equals(date) && spacialtyClinic.getDoctorsList().contains(a.getDoctor())) {
+				System.out.println("بخش و کلینیک");
+				a.showShiftInformation();
+				System.out.println(".................");
+			}
+		}
 	}
+	
+	
 	
 	
 	
