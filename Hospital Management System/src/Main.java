@@ -93,12 +93,6 @@ public class Main {
                             break;
                         }
                         Patient patient = new Patient(name,id,age,phoneNumber,address,bloodType,currentCondition,medicalInformation,emergencyPhoneNumber);
-                        boolean patientAdd= patientDAO.addPatient(patient);
-
-                        if(!patientAdd) {
-                            JOptionPane.showMessageDialog(null,"ثبت بیمار در سیستم انجام نشد.");
-                            break;
-                        }
                         ArrayList<Doctor> doctors= doctorDAO.getAllDoctors();
                         String[] doctorOptions= new String[doctors.size()];
                         
@@ -118,12 +112,18 @@ public class Main {
                                 break;
                             }
                         }
+                        boolean patientAdd= patientDAO.addPatient(patient);
+
+                        if(!patientAdd) {
+                            JOptionPane.showMessageDialog(null,"ثبت بیمار در سیستم انجام نشد.");
+                            break;
+                        }
                         hospital.emergency(patient, doctor);
                         break;
                         ///////////////////////
                     case"2":
-                        PatientDAO patientDAO1=new PatientDAO();
-                        DoctorDAO doctorDAO1=new DoctorDAO();
+                        PatientDAO patientDAO1= new PatientDAO();
+                        DoctorDAO doctorDAO1= new DoctorDAO();
                         String name1=JOptionPane.showInputDialog(null,"نام بیمار:");
                         
                         if(name1==null) {
@@ -176,17 +176,9 @@ public class Main {
                         }
 
                         Patient patient1= new Patient(name1,id1,age1,phoneNumber1,address1,bloodType1,currentCondition1,medicalInformation1,emergencyPhoneNumber1);
-                        boolean patientAdded= patientDAO1.addPatient(patient1);
-                        
-                        if(!patientAdded) {
-                            JOptionPane.showMessageDialog(null,"ثبت بیمار در سیستم انجام نشد.");
-                            break;
-                        }
-
-                        ArrayList<Doctor> doctors1= new DoctorDAO().getAllDoctors();
-
+                        ArrayList<Doctor> doctors1= doctorDAO1.getAllDoctors();
                         String[] doctorOptions1= new String[doctors1.size()];
-
+                        
                         for(int i=0; i<doctors1.size(); i++) {
                             doctorOptions1[i]=doctors1.get(i).getMedicalLicenseNumber()+" - "+doctors1.get(i).getName();
                         }
@@ -202,6 +194,12 @@ public class Main {
                                 doctor1=doctors1.get(i);
                                 break;
                             }
+                        }
+                        boolean patientAdded= patientDAO1.addPatient(patient1);
+                        
+                        if(!patientAdded) {
+                            JOptionPane.showMessageDialog(null,"ثبت بیمار در سیستم انجام نشد.");
+                            break;
                         }
                         hospital.admit(patient1,doctor1);
                     break;
@@ -259,12 +257,6 @@ public class Main {
                         }
 
                         Patient patient2=new Patient(name2,id2,age2,phoneNumber2,address2,bloodType2,currentCondition2,medicalInformation2,emergencyPhoneNumber2);
-                        boolean patientAdde=patientDAO2.addPatient(patient2);
-
-                        if(!patientAdde) {
-                            JOptionPane.showMessageDialog(null,"ثبت بیمار در سیستم انجام نشد.");
-                            break;
-                        }
                         ArrayList<Doctor> doctors2=doctorDAO2.getAllDoctors();
                         String[] doctorOptions2=new String[doctors2.size()];
                         
@@ -280,7 +272,7 @@ public class Main {
                         
                         for(int i=0; i<doctors2.size(); i++) {
                             if(doctorOptions2[i].equals(selectedDoctor2)) {
-                                doctor=doctors2.get(i);
+                                doctor2=doctors2.get(i);
                                 break;
                             }
                         }
@@ -306,6 +298,12 @@ public class Main {
                             time=LocalTime.parse(timeInput);
                         }catch(Exception e) {
                             JOptionPane.showMessageDialog(null,"فرمت زمان نامعتبر است.");
+                            break;
+                        }
+                        boolean patientAdde=patientDAO2.addPatient(patient2);
+
+                        if(!patientAdde) {
+                            JOptionPane.showMessageDialog(null,"ثبت بیمار در سیستم انجام نشد.");
                             break;
                         }
                         hospital.visit(patient2,doctor2,date, time);
