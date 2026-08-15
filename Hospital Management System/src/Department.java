@@ -1,5 +1,7 @@
 import java.util.ArrayList;
 
+import javax.swing.JOptionPane;
+
 public class Department {
 
 	private String departmentName;
@@ -45,34 +47,36 @@ public class Department {
 	
 	public void showDepartmentInformation() {
 		int availableCapacity= capacity - currentPatients;
-		System.out.println("بخش:"+departmentName);
-		System.out.println("ظرفیت:"+capacity);
-		System.out.println("بیماران تعداد:"+currentPatients );
-		System.out.println("مانده باقی ظرفیت:"+availableCapacity);
-		System.out.println("ها دکتر لیست:");
+		JOptionPane.showMessageDialog(null,"بخش:"+departmentName);
+		JOptionPane.showMessageDialog(null,"ظرفیت:"+capacity);
+		JOptionPane.showMessageDialog(null,"بیماران تعداد:"+currentPatients );
+		JOptionPane.showMessageDialog(null,"مانده باقی ظرفیت:"+availableCapacity);
+		JOptionPane.showMessageDialog(null,"ها دکتر لیست:");
+		
 		for (int i=0;i<doctors.size();i++) {
-			System.out.println(doctors.get(i).getName());
+			JOptionPane.showMessageDialog(null,doctors.get(i).getName());
 		}
-		System.out.println("ها بیمار لیست:");
+		JOptionPane.showMessageDialog(null,"ها بیمار لیست:");
+		
 		for (int i=0;i<patients.size();i++) {
-			System.out.println(patients.get(i).getName());
+			JOptionPane.showMessageDialog(null,patients.get(i).getName());
 		}
 	}
 	public void showDepartmentDetails() {
 		int availableCapacity= capacity - currentPatients;
-		System.out.println("بخش:"+departmentName);
-		System.out.println("ظرفیت:"+capacity);
-		System.out.println("بیماران تعداد:"+currentPatients );
-		System.out.println("مانده باقی ظرفیت:"+availableCapacity);
+		JOptionPane.showMessageDialog(null,"بخش:"+departmentName);
+		JOptionPane.showMessageDialog(null,"ظرفیت:"+capacity);
+		JOptionPane.showMessageDialog(null,"بیماران تعداد:"+currentPatients );
+		JOptionPane.showMessageDialog(null,"مانده باقی ظرفیت:"+availableCapacity);
 	}
 	public void showDepartmentPatient() {
-		System.out.println("بیماران لیست:");
+		JOptionPane.showMessageDialog(null,"بیماران لیست:");
 		for (int i=0;i<patients.size();i++) {
-			System.out.println(patients.get(i).getName());
+			JOptionPane.showMessageDialog(null,patients.get(i).getName());
 		}
 	}
 	public void showDepartmentDoctor() {
-		System.out.println("ها دکتر لیست:");
+		JOptionPane.showMessageDialog(null,"ها دکتر لیست:");
 		for (int i=0;i<doctors.size();i++) {
 			System.out.println(doctors.get(i).getName());
 		}
@@ -88,7 +92,7 @@ public class Department {
 		if(hasDoctor(doctor)) {
 			doctors.remove(doctor);
 		}else {
-			System.out.println("دکتر موردنظر در این بخش نیست.");
+			JOptionPane.showMessageDialog(null,"دکتر موردنظر در این بخش نیست.");
 		}
 		
 	}
@@ -97,7 +101,7 @@ public class Department {
 			patients.remove(patient);
 			currentPatients--;
 		}else {
-			System.out.println("بیمار موردنظر در این بخش نیست.");
+			JOptionPane.showMessageDialog(null,"بیمار موردنظر در این بخش نیست.");
 		}
 		
 	}

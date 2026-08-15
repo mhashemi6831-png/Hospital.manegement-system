@@ -1,6 +1,8 @@
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+import javax.swing.JOptionPane;
+
 public class Shift {
 
 		
@@ -27,6 +29,9 @@ public class Shift {
 	public void setShiftId(String shiftId) {
 		this.shiftId=shiftId;
 	}
+	public static void setNextId(int nextId) {
+		Shift.nextId=nextId;
+	}
 	
 	public String getShiftName() {
 		return shiftName;
@@ -47,8 +52,8 @@ public class Shift {
 		return shiftId;
 	}
 	public void showShiftInformation() {
-		System.out.println(shiftName);
-		System.out.println(doctor);
+		JOptionPane.showMessageDialog(null,shiftName);
+		JOptionPane.showMessageDialog(null,doctor);
 		
 	}
 	

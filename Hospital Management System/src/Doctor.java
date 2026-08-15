@@ -1,8 +1,9 @@
+import javax.swing.JOptionPane;
 
 public class Doctor extends Person {
 	
 	private String medicalLicenseNumber;
-	String specialty;
+	private String specialty;
 	
 	public Doctor (String name, String id, int age, String phoneNumber, String address,String medicalLicenseNumber,String specialty){
 		super(name,id,age,phoneNumber,address);
@@ -28,21 +29,21 @@ public class Doctor extends Person {
 	
 	@Override
 	public void showInformation(){
-		System.out.println("دکتر اطلاعات");
-		System.out.println("نام:" +getName());
-		System.out.println("سن:" +getAge());
-		System.out.println("ملی کد:" +getId());
-		System.out.println("تخصص:" +specialty);
-		System.out.println("پزشکی نظام شماره:" +medicalLicenseNumber);
-		System.out.println("تلفن شماره:" +getPhoneNumber());
-		System.out.println("آدرس:" +getAddress());
+		JOptionPane.showMessageDialog(null,"دکتر اطلاعات");
+		JOptionPane.showMessageDialog(null,"نام:" +getName());
+		JOptionPane.showMessageDialog(null,"سن:" +getAge());
+		JOptionPane.showMessageDialog(null,"ملی کد:" +getId());
+		JOptionPane.showMessageDialog(null,"تخصص:" +specialty);
+		JOptionPane.showMessageDialog(null,"پزشکی نظام شماره:" +medicalLicenseNumber);
+		JOptionPane.showMessageDialog(null,"تلفن شماره:" +getPhoneNumber());
+		JOptionPane.showMessageDialog(null,"آدرس:" +getAddress());
 	}
 	public void showDoctorInformation() {
-		System.out.println("دکتر اطلاعات");
-		System.out.println("نام:" +getName());
-		System.out.println("تخصص:" +specialty);
-		System.out.println("پزشکی نظام شماره:" +medicalLicenseNumber);
-		System.out.println("تلفن شماره:" +getPhoneNumber());
+		JOptionPane.showMessageDialog(null,"دکتر اطلاعات");
+		JOptionPane.showMessageDialog(null,"نام:" +getName());
+		JOptionPane.showMessageDialog(null,"تخصص:" +specialty);
+		JOptionPane.showMessageDialog(null,"پزشکی نظام شماره:" +medicalLicenseNumber);
+		JOptionPane.showMessageDialog(null,"تلفن شماره:" +getPhoneNumber());
 	}
 	
 	

@@ -1,6 +1,8 @@
 import java.time.LocalDate;
 import java.util.ArrayList;
 
+import javax.swing.JOptionPane;
+
 public class Bill {
 	
 	private String billId;
@@ -62,32 +64,30 @@ public class Bill {
 		return billId;
 	}
 	
-	public void addBill(Bill bill) {
-		bill.addBill(bill);
-	}
+	
 	public void addCost(String title, int cost) {
 		costTitles.add(title);
 		costs.add(cost);
 		amount+=cost;
 	}
 	public void showBill() {
-		System.out.println("حساب صورت شماره:"+billId);
-		System.out.println("بیمار نام:"+patient.getName());
-		System.out.println("بخش:"+department.getDepartmentName());
-		System.out.println("نهایی مبلغ:"+amount);
-		System.out.println("پرداخت وضعیت:"+paymentStatus);
+		JOptionPane.showMessageDialog(null,"حساب صورت شماره:"+billId);
+		JOptionPane.showMessageDialog(null,"بیمار نام:"+patient.getName());
+		JOptionPane.showMessageDialog(null,"بخش:"+department.getDepartmentName());
+		JOptionPane.showMessageDialog(null,"نهایی مبلغ:"+amount);
+		JOptionPane.showMessageDialog(null,"پرداخت وضعیت:"+paymentStatus);
 	}
 	public void showDetaileBill() {
-		System.out.println("حساب صورت شماره:"+billId);
-		System.out.println("بیمار نام:"+patient.getName());
-		System.out.println(":بخش"+department.getDepartmentName());
-		System.out.println(" حساب صورت جزئیات:");
-		System.out.println("پذیرش: "+baseCost);
+		JOptionPane.showMessageDialog(null,"حساب صورت شماره:"+billId);
+		JOptionPane.showMessageDialog(null,"بیمار نام:"+patient.getName());
+		JOptionPane.showMessageDialog(null,":بخش"+department.getDepartmentName());
+		JOptionPane.showMessageDialog(null," حساب صورت جزئیات:");
+		JOptionPane.showMessageDialog(null,"پذیرش: "+baseCost);
 		for (int i=0;i<costTitles.size();i++) {
-			System.out.println(costTitles.get(i)+ ": "+costs.get(i));
+			JOptionPane.showMessageDialog(null,costTitles.get(i)+ ": "+costs.get(i));
 		}
-		System.out.println("نهایی مبلغ:"+amount);
-		System.out.println("پرداخت وضعیت:"+paymentStatus);
+		JOptionPane.showMessageDialog(null,"نهایی مبلغ:"+amount);
+		JOptionPane.showMessageDialog(null,"پرداخت وضعیت:"+paymentStatus);
 	}
 	
 }

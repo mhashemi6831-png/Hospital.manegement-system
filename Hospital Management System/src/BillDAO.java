@@ -105,9 +105,8 @@ public class BillDAO {
         try (Connection connection = DatabaseConnection.getConnection();PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, bill.getPaymentStatus());
             statement.setObject(2, bill.getPaymentDay());
-            statement.setString(3, bill.getBillId());
-            statement.executeUpdate();
-            return true;
+            int rowAffected=statement.executeUpdate();
+            return rowAffected>0;
         } catch (SQLException e) {
             e.printStackTrace();
             return false;

@@ -89,7 +89,7 @@ public class Hospital {
  			return;
  		}
  		
- 		if(countDocPatients(doctor)==1) {
+ 		if(countDocPatients(doctor)==2) {
  			JOptionPane.showMessageDialog(null,".است تکمیل موردنظر پزشک بیماران ظرفیت");
  			return;
  		}
@@ -366,7 +366,6 @@ public class Hospital {
 				count2++;
 			}
 		}
-		
 		if(count2==3) {
 			JOptionPane.showMessageDialog(null,"ظرفیت این شیفت تکمیل است.");
 			return;

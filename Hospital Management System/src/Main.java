@@ -1,4 +1,6 @@
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 
 import javax.swing.*;
@@ -118,23 +120,206 @@ public class Main {
                         }
                         hospital.emergency(patient, doctor);
                         break;
+                        ///////////////////////
+                    case"2":
+                        PatientDAO patientDAO1=new PatientDAO();
+                        DoctorDAO doctorDAO1=new DoctorDAO();
+                        String name1=JOptionPane.showInputDialog(null,"نام بیمار:");
                         
-                    case"2":JOptionPane.showMessageDialog(null,"پذیرش بخش");
+                        if(name1==null) {
+                            break;
+                        }
+                        String id1=JOptionPane.showInputDialog(null,"کد ملی بیمار:");
+                        
+                        if(id1==null) {
+                            break;
+                        }
+                        String ageInput1=JOptionPane.showInputDialog(null,"سن بیمار:");
+                        
+                        if(ageInput1==null) {
+                            break;
+                        }
+                        int age1;
+                        try {
+                            age1=Integer.parseInt(ageInput1);
+                        } catch(NumberFormatException e) {
+                            JOptionPane.showMessageDialog(null,"سن باید به صورت عدد وارد شود.");
+                            break;
+                        }
+                        String phoneNumber1=JOptionPane.showInputDialog(null,"شماره تلفن بیمار:");
+                        
+                        if(phoneNumber1==null) {
+                            break;
+                        }
+                        String address1=JOptionPane.showInputDialog(null,"آدرس بیمار:");
+                        if(address1== null) {
+                            break;
+                        }
+                        String bloodType1=JOptionPane.showInputDialog(null,"گروه خونی بیمار:");
+                        
+                        if(bloodType1== null) {
+                            break;
+                        }
+                        String currentCondition1=JOptionPane.showInputDialog(null,"وضعیت فعلی بیمار:");
+                        if(currentCondition1== null) {
+                            break;
+                        }
+
+                        String medicalInformation1=JOptionPane.showInputDialog(null,"اطلاعات پزشکی بیمار:");
+                        if(medicalInformation1== null) {
+                            break;
+                        }
+
+                        String emergencyPhoneNumber1=JOptionPane.showInputDialog(null,"شماره تماس اضطراری:");
+                        if(emergencyPhoneNumber1== null) {
+                            break;
+                        }
+
+                        Patient patient1= new Patient(name1,id1,age1,phoneNumber1,address1,bloodType1,currentCondition1,medicalInformation1,emergencyPhoneNumber1);
+                        boolean patientAdded= patientDAO1.addPatient(patient1);
+                        
+                        if(!patientAdded) {
+                            JOptionPane.showMessageDialog(null,"ثبت بیمار در سیستم انجام نشد.");
+                            break;
+                        }
+
+                        ArrayList<Doctor> doctors1= new DoctorDAO().getAllDoctors();
+
+                        String[] doctorOptions1= new String[doctors1.size()];
+
+                        for(int i=0; i<doctors1.size(); i++) {
+                            doctorOptions1[i]=doctors1.get(i).getMedicalLicenseNumber()+" - "+doctors1.get(i).getName();
+                        }
+                        String selectedDoctor1=(String)JOptionPane.showInputDialog(null,"دکتر را انتخاب کنید:","پذیرش بخش بستری",JOptionPane.PLAIN_MESSAGE,null,doctorOptions1,doctorOptions1.length>0?doctorOptions1[0]:null);
+                        
+                        if(selectedDoctor1==null) {
+                            break;
+                        }
+                        Doctor doctor1=null;
+
+                        for(int i=0; i<doctors1.size(); i++) {
+                            if(doctorOptions1[i].equals(selectedDoctor1)) {
+                                doctor1=doctors1.get(i);
+                                break;
+                            }
+                        }
+                        hospital.admit(patient1,doctor1);
                     break;
-                    
-                    case"3":JOptionPane.showMessageDialog(null,"ثبت نوبت");
+                    ///////////
+                    case"3":
+                        PatientDAO patientDAO2= new PatientDAO();
+                        DoctorDAO doctorDAO2= new DoctorDAO();
+                        String name2=JOptionPane.showInputDialog(null,"نام بیمار:");
+                        if(name2==null) {
+                            break;
+                        }
+                        String id2=JOptionPane.showInputDialog(null,"کد ملی بیمار:");
+                        
+                        if(id2== null) {
+                            break;
+                        }
+                        String ageInput2=JOptionPane.showInputDialog(null,"سن بیمار:");
+                        
+                        if(ageInput2== null) {
+                            break;
+                        }
+                        int age2;
+                        try {
+                            age2=Integer.parseInt(ageInput2);
+                        } catch(NumberFormatException e) {
+                            JOptionPane.showMessageDialog(null,"سن باید به صورت عدد وارد شود.");
+                            break;
+                        }
+                        String phoneNumber2=JOptionPane.showInputDialog(null,"شماره تلفن بیمار:");
+                        
+                        if(phoneNumber2==null) {
+                            break;
+                        }
+
+                        String address2=JOptionPane.showInputDialog(null,"آدرس بیمار:");
+                        if(address2==null) {
+                            break;
+                        }
+                        String bloodType2=JOptionPane.showInputDialog(null,"گروه خونی بیمار:");
+                        if(bloodType2== null) {
+                            break;
+                        }
+                        String currentCondition2=JOptionPane.showInputDialog(null,"وضعیت فعلی بیمار:");
+                        if(currentCondition2== null) {
+                            break;
+                        }
+                        String medicalInformation2=JOptionPane.showInputDialog(null,"اطلاعات پزشکی بیمار:");
+                        if(medicalInformation2==null) {
+                            break;
+                        }
+                        String emergencyPhoneNumber2=JOptionPane.showInputDialog(null,"شماره تماس اضطراری:");
+                        
+                        if(emergencyPhoneNumber2==null) {
+                            break;
+                        }
+
+                        Patient patient2=new Patient(name2,id2,age2,phoneNumber2,address2,bloodType2,currentCondition2,medicalInformation2,emergencyPhoneNumber2);
+                        boolean patientAdde=patientDAO2.addPatient(patient2);
+
+                        if(!patientAdde) {
+                            JOptionPane.showMessageDialog(null,"ثبت بیمار در سیستم انجام نشد.");
+                            break;
+                        }
+                        ArrayList<Doctor> doctors2=doctorDAO2.getAllDoctors();
+                        String[] doctorOptions2=new String[doctors2.size()];
+                        
+                        for(int i=0; i<doctors2.size(); i++) {
+                            doctorOptions2[i]=doctors2.get(i).getMedicalLicenseNumber()+" - "+doctors2.get(i).getName();
+                        }
+                        String selectedDoctor2=(String)JOptionPane.showInputDialog(null,"دکتر را انتخاب کنید:","ثبت نوبت کلینیک",JOptionPane.PLAIN_MESSAGE,null,doctorOptions2,doctorOptions2.length>0?doctorOptions2[0]:null);
+                        
+                        if(selectedDoctor2== null) {
+                            break;
+                        }
+                        Doctor doctor2=null;
+                        
+                        for(int i=0; i<doctors2.size(); i++) {
+                            if(doctorOptions2[i].equals(selectedDoctor2)) {
+                                doctor=doctors2.get(i);
+                                break;
+                            }
+                        }
+                        String dateInput=JOptionPane.showInputDialog(null,"تاریخ نوبت را وارد کنید (yyyy-MM-dd):");
+                        
+                        if(dateInput== null) {
+                            break;
+                        }
+                        LocalDate date;
+                        try {
+                            date=LocalDate.parse(dateInput);
+                        }catch(Exception e) {
+                            JOptionPane.showMessageDialog(null,"فرمت تاریخ نامعتبر است.");
+                            break;
+                        }
+                        String timeInput=JOptionPane.showInputDialog(null,"زمان نوبت را وارد کنید (HH:mm):");
+                        
+                        if(timeInput== null) {
+                            break;
+                        }
+                        LocalTime time;
+                        try {
+                            time=LocalTime.parse(timeInput);
+                        }catch(Exception e) {
+                            JOptionPane.showMessageDialog(null,"فرمت زمان نامعتبر است.");
+                            break;
+                        }
+                        hospital.visit(patient2,doctor2,date, time);
                     break;
-                    
+                    ///////////
                     case"4":
                     break;
                     
                     default:JOptionPane.showMessageDialog(null,"گزینه نامعتبر است.");
                     break;
                     }
-                    
                     break;      
                     
-                    /////
+                    //////////////////////
                     
                 case"2":
                 	String dischargeChoice= JOptionPane.showInputDialog(null,"ترخیص\n\n"+"1. ترخیص بیمار از اورژانس\n"+"2. ترخیص بیمار از بخش\n"+"3. بازگشت\n\n"+"شماره گزینه را وارد کنید:","ترخیص",JOptionPane.PLAIN_MESSAGE);

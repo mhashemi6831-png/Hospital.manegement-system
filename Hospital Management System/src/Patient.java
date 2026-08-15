@@ -1,3 +1,4 @@
+import javax.swing.JOptionPane;
 
 public class Patient extends Person {
 
@@ -56,30 +57,30 @@ public class Patient extends Person {
 	
 	@Override
 	public void showInformation(){
-		System.out.println("بیمار اطلاعات");
-		System.out.println("نام:"+getName());
-		System.out.println("سن:"+getAge());
-		System.out.println("ملی کد:"+getId());
-		System.out.println("بیمار شماره:"+patientId);
-		System.out.println("خونی گروه:"+bloodType);
-		System.out.println("پزشکی اطلاعات:"+medicalInformation);
-		System.out.println("تلفن شماره:"+getPhoneNumber());
-		System.out.println("آدرس:"+getAddress());
-		System.out.println("اضطراری شماره:"+emergencyPhoneNumber);
+		JOptionPane.showMessageDialog(null,"بیمار اطلاعات");
+		JOptionPane.showMessageDialog(null,"نام:"+getName());
+		JOptionPane.showMessageDialog(null,"سن:"+getAge());
+		JOptionPane.showMessageDialog(null,"ملی کد:"+getId());
+		JOptionPane.showMessageDialog(null,"بیمار شماره:"+patientId);
+		JOptionPane.showMessageDialog(null,"خونی گروه:"+bloodType);
+		JOptionPane.showMessageDialog(null,"پزشکی اطلاعات:"+medicalInformation);
+		JOptionPane.showMessageDialog(null,"تلفن شماره:"+getPhoneNumber());
+		JOptionPane.showMessageDialog(null,"آدرس:"+getAddress());
+		JOptionPane.showMessageDialog(null,"اضطراری شماره:"+emergencyPhoneNumber);
 	}
 	public void showMedicalInformation() {
-		System.out.println("بیمار اطلاعات");
-		System.out.println("نام:"+getName());
-		System.out.println("سن:"+getAge());
-		System.out.println("بیمار شماره:"+patientId);
-		System.out.println("خونی گروه:"+bloodType);
-		System.out.println("پزشکی اطلاعات:"+medicalInformation);
-		System.out.println("شرح حال:" +currentCondition);
+		JOptionPane.showMessageDialog(null,"بیمار اطلاعات");
+		JOptionPane.showMessageDialog(null,"نام:"+getName());
+		JOptionPane.showMessageDialog(null,"سن:"+getAge());
+		JOptionPane.showMessageDialog(null,"بیمار شماره:"+patientId);
+		JOptionPane.showMessageDialog(null,"خونی گروه:"+bloodType);
+		JOptionPane.showMessageDialog(null,"پزشکی اطلاعات:"+medicalInformation);
+		JOptionPane.showMessageDialog(null,"شرح حال:" +currentCondition);
 	}
 	public void showContactInformation() {
-		System.out.println("تماس اطلاعات");
-		System.out.println("تماس شماره:" +getPhoneNumber());
-		System.out.println("اضطراری تماس شماره:" +emergencyPhoneNumber);
+		JOptionPane.showMessageDialog(null,"تماس اطلاعات");
+		JOptionPane.showMessageDialog(null,"تماس شماره:" +getPhoneNumber());
+		JOptionPane.showMessageDialog(null,"اضطراری تماس شماره:" +emergencyPhoneNumber);
 	}
 	
 	

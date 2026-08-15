@@ -1,6 +1,8 @@
 import java.time.LocalDate;
 import java.util.ArrayList;
 
+import javax.swing.JOptionPane;
+
 public class BillingSystem {
 	
 	private int hospitalBudget=1000000;
@@ -60,15 +62,15 @@ public class BillingSystem {
 		hospitalBudget+=bill.getAmount();
 	}
 	public void showTotalIncome() {
-		System.out.println("کل درآمد:"+totalIncome);
+		JOptionPane.showMessageDialog(null,"کل درآمد:"+totalIncome);
 	}
 	public void showBudget() {
-		System.out.println("بیمارستان بودجه:" +hospitalBudget);
+		JOptionPane.showMessageDialog(null,"بیمارستان بودجه:" +hospitalBudget);
 	}
 	public void showDepartmentsIncome() {
-		System.out.println("بخش اورژانس:" +emergencyIncome);
-		System.out.println("بخش بستری:" +inPatientIncome);
-		System.out.println("بخش کلینیک:" +spacialtyIncome);
+		JOptionPane.showMessageDialog(null,"بخش اورژانس:" +emergencyIncome);
+		JOptionPane.showMessageDialog(null,"بخش بستری:" +inPatientIncome);
+		JOptionPane.showMessageDialog(null,"بخش کلینیک:" +spacialtyIncome);
 	}
 	public void addBill(Bill bill) {
 		bills.add(bill);
@@ -98,7 +100,7 @@ public class BillingSystem {
 			Bill a=bills.get(i);
 			if(a.getPaymentDay()==null) {
 				a.showBill();
-				System.out.println("---------------");
+				JOptionPane.showMessageDialog(null,"---------------");
 			}
 		}
 	}
@@ -110,7 +112,7 @@ public class BillingSystem {
 			
 			if(a.getPaymentDay().equals(today)) {
 				a.showBill();
-				System.out.println("---------------");
+				JOptionPane.showMessageDialog(null,"---------------");
 			}
 		}
 	}
@@ -126,7 +128,7 @@ public class BillingSystem {
 	}
 	public void payBill(Bill bill) {
 		if(bill.getPaymentStatus().equals("شد پرداخت.")) {
-			System.out.println("است شده پرداخت موردنظر حساب صورت.");
+			JOptionPane.showMessageDialog(null,"است شده پرداخت موردنظر حساب صورت.");
 			return;
 		}
 		bill.setPaymentStatus("شد پرداخت.");
@@ -135,10 +137,11 @@ public class BillingSystem {
 		addDepartmentIncome(bill);
 		bill.getDepartment().addBudget(bill.getAmount());
 		BillDAO billDAO= new BillDAO();
-		billDAO.addBill(bill);
+		billDAO.updateBillPayment(bill);
+		
 	}
 	public void showDailyIncome(LocalDate date) {
-		System.out.println("درآمد روز" +date+ ": " +getDailyIncome(date));
+		JOptionPane.showMessageDialog(null,"درآمد روز" +date+ ": " +getDailyIncome(date));
 	}
 	public int getDailyIncome(LocalDate date) {
 		int dailyIncome=0;
@@ -153,26 +156,26 @@ public class BillingSystem {
 		return dailyIncome;
 	}
 	public void addDepartmentIncome(Bill bill) {
-		if(bill.getDepartment()==emergency) {
+		if(bill.getDepartment().getDepartmentName().equals(emergency.getDepartmentName())) {
 			addEmergencyIncome(bill);
 		}
-		else if(bill.getDepartment()==spacialtyClinic) {
+		else if(bill.getDepartment().getDepartmentName().equals(spacialtyClinic.getDepartmentName())) {
 			addSpacialtyIncome(bill);
 		}
-		else if(bill.getDepartment()==inPatientWard) {
+		else if(bill.getDepartment().getDepartmentName().equals(inPatientWard.getDepartmentName())) {
 			addInPatientWardIncome(bill);
 		}
 	}
 	public void addDepartmentCost(Bill bill) {
-		if(bill.getDepartment()==inPatientWard) {
+		if(bill.getDepartment().getDepartmentName().equals(inPatientWard.getDepartmentName())) {
 			bill.addCost("اتاق:", 400000);
 			bill.addCost("دارو:", 500000);
 			bill.addCost("تغذیه:", 500000);
 			bill.addCost("خدمات سایر:", 300000);
-		}else if(bill.getDepartment()==emergency) {
+		}else if(bill.getDepartment().getDepartmentName().equals(emergency.getDepartmentName())) {
 			bill.addCost("اورژانسی خدمات:", 500000);
 			bill.addCost("دارو:",400000 );
-		}else if(bill.getDepartment()==spacialtyClinic) {
+		}else if(bill.getDepartment().getDepartmentName().equals(spacialtyClinic.getDepartmentName())) {
 			bill.addCost("ویزیت", 400000);
 		}
 	}
