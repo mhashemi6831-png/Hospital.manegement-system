@@ -77,6 +77,16 @@ public class Hospital {
 	public BillingSystem getBillingSystem() {
 		return billingSystem;
 	}
+	public Shift getMorning() {
+		return morning;
+	}
+	public Shift getEvening() {
+		return evening;
+	}
+	public Shift getNight() {
+		return night;
+	}
+	
 	
 	
  	public void addDepartment(Department department) { 
@@ -212,7 +222,7 @@ public class Hospital {
  			return;
  		}
  		
- 		if (countDepAppointments(spacialtyClinic,date)==5) {
+ 		if (countDepAppointments(spacialtyClinic,date)==6) {
  			JOptionPane.showMessageDialog(null,".است تکمیل روز این در کلینیک ظرفیت");
  			return;
  		}
@@ -249,16 +259,20 @@ public class Hospital {
  			return;
  		}
  		
+ 		if(a.getAppointmentStatus().equals("ویزیت شد.")) {
+ 			JOptionPane.showMessageDialog(null,"این نوبت قبلا تکمیل شده است.");
+ 			return;
+ 		}
  		a.setAppointmentStatus(".شد ویزیت");
  		AppointmentDAO appointmentDAO3= new AppointmentDAO();
  		appointmentDAO3.updateAppointmentStatus(a);
  		a.getDepartment().removePatient(a.getPatient());
  		DepartmentDAO departmentDAO3= new DepartmentDAO();
  		departmentDAO3.removePatient(a.getDepartment(),a.getPatient());
- 	}	
+ 	}
 	public void showDepartmentsName() {
 		for(int i=0; i<departments.size(); i++) {
-			JOptionPane.showInternalMessageDialog(null,departments.get(i).getDepartmentName());
+			JOptionPane.showMessageDialog(null,departments.get(i).getDepartmentName());
 		}
 	}
 	public void showDepartmentsInformation() {
@@ -430,6 +444,7 @@ public class Hospital {
 		LocalTime now=LocalTime.now();
 		AppointmentDAO appointmentDAO=new AppointmentDAO();
 		ArrayList<Appointment> appointments=appointmentDAO.getAllAppointments();
+		boolean b=false;
 		
 		for(int i=0;i<appointments.size();i++) {
 			Appointment a=appointments.get(i);
@@ -437,7 +452,12 @@ public class Hospital {
 			if(a.getDepartment().getDepartmentName().equals(spacialtyClinic.getDepartmentName()) && ((a.getAppointmentDate().equals(today) && !a.getAppointmentTime().isBefore(now)) || a.getAppointmentDate().isAfter(today))) {
 				a.showAppointmentInformation();
 				JOptionPane.showMessageDialog(null,"------------------");
+				b=true;
 			}
+		}
+		
+		if(!b) {
+			JOptionPane.showMessageDialog(null,"لیست انتظار خالی است.");
 		}
 	}
 	public void addAppointment(Appointment appointment) {
@@ -492,6 +512,10 @@ public class Hospital {
 		AppointmentDAO appointmentDAO=new AppointmentDAO();
 		ArrayList<Appointment> doctorAppointments=appointmentDAO.getAppointmentsByDoctor(doctor,today);
 		
+		if(doctorAppointments.size()==0) {
+			JOptionPane.showMessageDialog(null,"امروز نوبتی برای دکتر مورد نظر ثبت نشده.");
+		}
+		
 		for(int i=0; i<doctorAppointments.size();i++) {
 			Appointment a=doctorAppointments.get(i);
 			a.showAppointmentInformation();
@@ -506,20 +530,42 @@ public class Hospital {
 			Shift a=shifts3.get(i);
 			
 			if(emergency.getDoctorsList().contains(a.getDoctor())) {
-				System.out.println("اورژانس بخش");
+				JOptionPane.showMessageDialog(null,"اورژانس بخش");
 				a.showShiftInformation();
-				System.out.println(".................");
+				JOptionPane.showMessageDialog(null,".................");
 			}
 			
 			if(spacialtyClinic.getDoctorsList().contains(a.getDoctor())) {
-				System.out.println("بخش و کلینیک");
+				JOptionPane.showMessageDialog(null,"بخش و کلینیک");
 				a.showShiftInformation();
-				System.out.println(".................");
+				JOptionPane.showMessageDialog(null,".................");
 			}
 		}
 	}
-	
-	
+	public void showTodayAppointments() {
+		LocalDate today=LocalDate.now();
+		AppointmentDAO a=new AppointmentDAO();
+		ArrayList<Appointment> appointments= a.getAppointmentsByDate(today);
+		boolean c=false;
+		
+		for(int i=0;i<appointments.size(); i++) {
+			Appointment b= appointments.get(i);
+			
+			if(b.getDepartment().getDepartmentName().equals(spacialtyClinic.getDepartmentName())) {
+				b.showAppointmentInformation();
+				JOptionPane.showMessageDialog(null,"--------------------");
+				c=true;
+			}
+		}
+		if(!c) {
+			JOptionPane.showMessageDialog(null,"نوبتی برای امرئز ثبت نشده است.");
+		}
+	}
+	public void showDepartmentsBudget() {
+		for(int i=0; i<departments.size(); i++) {
+			JOptionPane.showMessageDialog(null,"بخش: "+departments.get(i).getDepartmentName()+"\n"+"بودجه: "+departments.get(i).getBudget());
+		}
+	}
 	
 	
 	
