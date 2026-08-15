@@ -57,30 +57,15 @@ public class Patient extends Person {
 	
 	@Override
 	public void showInformation(){
-		JOptionPane.showMessageDialog(null,"بیمار اطلاعات");
-		JOptionPane.showMessageDialog(null,"نام:"+getName());
-		JOptionPane.showMessageDialog(null,"سن:"+getAge());
-		JOptionPane.showMessageDialog(null,"ملی کد:"+getId());
-		JOptionPane.showMessageDialog(null,"بیمار شماره:"+patientId);
-		JOptionPane.showMessageDialog(null,"خونی گروه:"+bloodType);
-		JOptionPane.showMessageDialog(null,"پزشکی اطلاعات:"+medicalInformation);
-		JOptionPane.showMessageDialog(null,"تلفن شماره:"+getPhoneNumber());
-		JOptionPane.showMessageDialog(null,"آدرس:"+getAddress());
-		JOptionPane.showMessageDialog(null,"اضطراری شماره:"+emergencyPhoneNumber);
+		JOptionPane.showMessageDialog(null,"اطلاعات بیمار\n"+"نام: "+getName()+"\n"+"سن: "+getAge()+"\n"+"کد ملی: "+getId()+"\n"+"شماره بیمار: "+patientId+"\n"+"گروه خونی: "+bloodType+
+				                      "\n"+"اطلاعات پزشکی: "+medicalInformation+"\n"+"شماره تلفن: "+getPhoneNumber()+"\n"+"آدرس: "+getAddress()+"\n"+"شماره تماس اضطراری: "+emergencyPhoneNumber);
 	}
 	public void showMedicalInformation() {
-		JOptionPane.showMessageDialog(null,"بیمار اطلاعات");
-		JOptionPane.showMessageDialog(null,"نام:"+getName());
-		JOptionPane.showMessageDialog(null,"سن:"+getAge());
-		JOptionPane.showMessageDialog(null,"بیمار شماره:"+patientId);
-		JOptionPane.showMessageDialog(null,"خونی گروه:"+bloodType);
-		JOptionPane.showMessageDialog(null,"پزشکی اطلاعات:"+medicalInformation);
-		JOptionPane.showMessageDialog(null,"شرح حال:" +currentCondition);
+		JOptionPane.showMessageDialog(null,"اطلاعات بیمار\n"+"نام: "+getName()+"\n"+"سن: "+getAge()+"\n"+"شماره بیمار: "+patientId+"\n"+
+			                          	"گروه خونی: "+bloodType+"\n"+"اطلاعات پزشکی: "+medicalInformation+"\n"+"شرح حال: " +currentCondition);
 	}
 	public void showContactInformation() {
-		JOptionPane.showMessageDialog(null,"تماس اطلاعات");
-		JOptionPane.showMessageDialog(null,"تماس شماره:" +getPhoneNumber());
-		JOptionPane.showMessageDialog(null,"اضطراری تماس شماره:" +emergencyPhoneNumber);
+		JOptionPane.showMessageDialog(null,"اطلاعات تماس\n"+"شماره تماس: " +getPhoneNumber()+"\n"+"شماره تماس اضطراری: " +emergencyPhoneNumber);
 	}
 	
 	

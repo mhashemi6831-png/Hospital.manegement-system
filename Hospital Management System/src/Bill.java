@@ -71,23 +71,17 @@ public class Bill {
 		amount+=cost;
 	}
 	public void showBill() {
-		JOptionPane.showMessageDialog(null,"حساب صورت شماره:"+billId);
-		JOptionPane.showMessageDialog(null,"بیمار نام:"+patient.getName());
-		JOptionPane.showMessageDialog(null,"بخش:"+department.getDepartmentName());
-		JOptionPane.showMessageDialog(null,"نهایی مبلغ:"+amount);
-		JOptionPane.showMessageDialog(null,"پرداخت وضعیت:"+paymentStatus);
+		JOptionPane.showMessageDialog(null,"صورت حساب شماره: "+billId+"\n"+"نام بیمار: "+patient.getName()+"\n"+"بخش: "+department.getDepartmentName()+"\n"+
+										"مبلغ نهایی: "+amount+"\n"+"وضعیت پرداخت: "+paymentStatus);
 	}
 	public void showDetaileBill() {
-		JOptionPane.showMessageDialog(null,"حساب صورت شماره:"+billId);
-		JOptionPane.showMessageDialog(null,"بیمار نام:"+patient.getName());
-		JOptionPane.showMessageDialog(null,":بخش"+department.getDepartmentName());
-		JOptionPane.showMessageDialog(null," حساب صورت جزئیات:");
-		JOptionPane.showMessageDialog(null,"پذیرش: "+baseCost);
-		for (int i=0;i<costTitles.size();i++) {
-			JOptionPane.showMessageDialog(null,costTitles.get(i)+ ": "+costs.get(i));
+		String details="";
+		for(int i=0;i<costTitles.size();i++) {
+			details+=costTitles.get(i)+": "+costs.get(i)+"\n";
 		}
-		JOptionPane.showMessageDialog(null,"نهایی مبلغ:"+amount);
-		JOptionPane.showMessageDialog(null,"پرداخت وضعیت:"+paymentStatus);
+		
+		JOptionPane.showMessageDialog(null,"صورت حساب شماره: "+billId+"\n"+"نام بیمار: "+patient.getName()+"\n"+"بخش: "+department.getDepartmentName()+"\n"+
+				                      "جزئیات صورت حساب:\n"+"پذیرش: "+baseCost+"\n"+details+"مبلغ نهایی: "+amount+"\n"+"وضعیت پرداخت: "+paymentStatus);
 	}
 	
 }

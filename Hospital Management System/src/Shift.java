@@ -52,9 +52,7 @@ public class Shift {
 		return shiftId;
 	}
 	public void showShiftInformation() {
-		JOptionPane.showMessageDialog(null,shiftName);
-		JOptionPane.showMessageDialog(null,doctor);
-		
+		JOptionPane.showMessageDialog(null,"اطلاعات شیفت\n"+"شیفت: "+shiftName+"\n"+"دکتر: "+doctor.getName()+"\n"+"تاریخ: "+date+"\n"+"زمان شروع: "+startTime+"\n"+"زمان پایان: "+endTime);
 	}
 	
 }

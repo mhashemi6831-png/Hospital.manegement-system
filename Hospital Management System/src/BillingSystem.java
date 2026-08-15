@@ -21,7 +21,11 @@ public class BillingSystem {
 		this.bills= new ArrayList<>();
 	}
 	
-	
+	public void setDepartments(Department emergency, Department inPatientWard, Department spacailtyClinic) {
+		this.emergency=emergency;
+		this.inPatientWard=inPatientWard;
+		this.spacialtyClinic=spacailtyClinic;
+	}
 	public void setHospitalBudget(int hospitalBudget) {
 		this.hospitalBudget= hospitalBudget;
 	}
@@ -68,9 +72,7 @@ public class BillingSystem {
 		JOptionPane.showMessageDialog(null,"بیمارستان بودجه:" +hospitalBudget);
 	}
 	public void showDepartmentsIncome() {
-		JOptionPane.showMessageDialog(null,"بخش اورژانس:" +emergencyIncome);
-		JOptionPane.showMessageDialog(null,"بخش بستری:" +inPatientIncome);
-		JOptionPane.showMessageDialog(null,"بخش کلینیک:" +spacialtyIncome);
+		JOptionPane.showMessageDialog(null,"درآمد بخش‌ها\n"+"بخش اورژانس: " +emergencyIncome+"\n"+"بخش بستری: " +inPatientIncome+"\n"+"بخش کلینیک: " +spacialtyIncome);
 	}
 	public void addBill(Bill bill) {
 		bills.add(bill);
@@ -92,7 +94,7 @@ public class BillingSystem {
 			department.addBudget(reward);
 			return;
 		}
-		System.out.println("باشد نمی کافی بودجه.");
+		JOptionPane.showMessageDialog(null,"بودجه کافس نمی باشد.");
 	}
 	public void showUnpaidBills() {
 		
@@ -110,7 +112,7 @@ public class BillingSystem {
 		for(int i=0;i<bills.size(); i++) {
 			Bill a=bills.get(i);
 			
-			if(a.getPaymentDay().equals(today)) {
+			if(a.getPaymentDay()!=null && a.getPaymentDay().equals(today)) {
 				a.showBill();
 				JOptionPane.showMessageDialog(null,"---------------");
 			}
@@ -128,7 +130,7 @@ public class BillingSystem {
 	}
 	public void payBill(Bill bill) {
 		if(bill.getPaymentStatus().equals("شد پرداخت.")) {
-			JOptionPane.showMessageDialog(null,"است شده پرداخت موردنظر حساب صورت.");
+			JOptionPane.showMessageDialog(null,"صورتحساب موردنظر قبلاً پرداخت شده است.");
 			return;
 		}
 		bill.setPaymentStatus("شد پرداخت.");

@@ -29,21 +29,11 @@ public class Doctor extends Person {
 	
 	@Override
 	public void showInformation(){
-		JOptionPane.showMessageDialog(null,"دکتر اطلاعات");
-		JOptionPane.showMessageDialog(null,"نام:" +getName());
-		JOptionPane.showMessageDialog(null,"سن:" +getAge());
-		JOptionPane.showMessageDialog(null,"ملی کد:" +getId());
-		JOptionPane.showMessageDialog(null,"تخصص:" +specialty);
-		JOptionPane.showMessageDialog(null,"پزشکی نظام شماره:" +medicalLicenseNumber);
-		JOptionPane.showMessageDialog(null,"تلفن شماره:" +getPhoneNumber());
-		JOptionPane.showMessageDialog(null,"آدرس:" +getAddress());
+		JOptionPane.showMessageDialog(null,"اطلاعات دکتر:\n"+"نام: " +getName()+"\n"+"سن: " +getAge()+"\n"+"کد ملی: " +getId()+"\n"+
+				                    "تخصص: " +specialty+"\n"+"شماره نظام پزشکی: " +medicalLicenseNumber+"\n"+"شماره تلفن: " +getPhoneNumber()+"\n"+"آدرس: " +getAddress());
 	}
 	public void showDoctorInformation() {
-		JOptionPane.showMessageDialog(null,"دکتر اطلاعات");
-		JOptionPane.showMessageDialog(null,"نام:" +getName());
-		JOptionPane.showMessageDialog(null,"تخصص:" +specialty);
-		JOptionPane.showMessageDialog(null,"پزشکی نظام شماره:" +medicalLicenseNumber);
-		JOptionPane.showMessageDialog(null,"تلفن شماره:" +getPhoneNumber());
+		JOptionPane.showMessageDialog(null,"اطلاعات دکتر\n"+"نام: " +getName()+"\n"+"تخصص: " +specialty+"\n"+"شماره نظام پزشکی: " +medicalLicenseNumber+"\n"+"شماره تلفن: " +getPhoneNumber());
 	}
 	
 	

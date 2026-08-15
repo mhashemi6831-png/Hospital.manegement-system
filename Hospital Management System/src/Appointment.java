@@ -1,6 +1,8 @@
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+import javax.swing.JOptionPane;
+
 public class Appointment {
 	
 	private String appointmentId;
@@ -34,6 +36,9 @@ public class Appointment {
 	public void setAppointmentId(String appointmentId) {
 		this.appointmentId= appointmentId;
 	}
+	public static void setNextId(int nextId) {
+	    Appointment.nextId = nextId;
+	}
 	
 	public Patient getPatient() {
 		return patient;
@@ -59,15 +64,10 @@ public class Appointment {
 	
 	
 	public void showAppointmentInformation() {
-		System.out.println("نوبت شماره:"+appointmentId);
-		System.out.println("بیمار نام:"+patient.getName() );
-		System.out.println("دکتر نام:"+doctor.getName());
-		System.out.println("نوبت زمان:"+appointmentDate +","+appointmentTime);
-		System.out.println("وضعیت:"+appointmentStatus);
+		JOptionPane.showMessageDialog(null,"اطلاعات نوبت\n"+"شماره نوبت: "+appointmentId+"\n"+"نام بیمار: "+patient.getName()+"\n"+"نام دکتر: "+doctor.getName()+"\n"+
+				                       "زمان نوبت: "+appointmentDate+", "+appointmentTime+"\n"+"وضعیت: "+appointmentStatus);
 	}
-	public static void setNextId(int nextId) {
-	    Appointment.nextId = nextId;
-	}
+	
 	
 	
 	

@@ -102,12 +102,14 @@ public class BillDAO {
     public boolean updateBillPayment(Bill bill) {
         String sql = "UPDATE Bill SET paymentStatus = ?, paymentDay = ? WHERE billId = ?";
 
-        try (Connection connection = DatabaseConnection.getConnection();PreparedStatement statement = connection.prepareStatement(sql)) {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, bill.getPaymentStatus());
             statement.setObject(2, bill.getPaymentDay());
-            int rowAffected=statement.executeUpdate();
-            return rowAffected>0;
-        } catch (SQLException e) {
+            statement.setString(3, bill.getBillId());
+            int rowAffected = statement.executeUpdate();
+            return rowAffected > 0;
+        }catch (SQLException e) {
             e.printStackTrace();
             return false;
         }

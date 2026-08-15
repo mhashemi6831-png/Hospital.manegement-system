@@ -47,40 +47,42 @@ public class Department {
 	
 	public void showDepartmentInformation() {
 		int availableCapacity= capacity - currentPatients;
-		JOptionPane.showMessageDialog(null,"بخش:"+departmentName);
-		JOptionPane.showMessageDialog(null,"ظرفیت:"+capacity);
-		JOptionPane.showMessageDialog(null,"بیماران تعداد:"+currentPatients );
-		JOptionPane.showMessageDialog(null,"مانده باقی ظرفیت:"+availableCapacity);
-		JOptionPane.showMessageDialog(null,"ها دکتر لیست:");
+		String doctorsList="";
+		String patientsList="";
 		
-		for (int i=0;i<doctors.size();i++) {
-			JOptionPane.showMessageDialog(null,doctors.get(i).getName());
+		for(int i=0;i<doctors.size();i++) {
+			doctorsList+=doctors.get(i).getName()+"\n";
 		}
-		JOptionPane.showMessageDialog(null,"ها بیمار لیست:");
 		
-		for (int i=0;i<patients.size();i++) {
-			JOptionPane.showMessageDialog(null,patients.get(i).getName());
+		for(int i=0;i<patients.size();i++) {
+			patientsList+=patients.get(i).getName()+"\n";
 		}
+		JOptionPane.showMessageDialog(null,"اطلاعات بخش\n"+"بخش: "+departmentName+"\n"+"ظرفیت: "+capacity+"\n"+"تعداد بیماران: "+currentPatients+"\n"+
+			                        	"ظرفیت باقی‌مانده: "+availableCapacity+"\n"+"لیست دکترها:\n"+doctorsList+"لیست بیماران:\n"+patientsList);
 	}
 	public void showDepartmentDetails() {
 		int availableCapacity= capacity - currentPatients;
-		JOptionPane.showMessageDialog(null,"بخش:"+departmentName);
-		JOptionPane.showMessageDialog(null,"ظرفیت:"+capacity);
-		JOptionPane.showMessageDialog(null,"بیماران تعداد:"+currentPatients );
-		JOptionPane.showMessageDialog(null,"مانده باقی ظرفیت:"+availableCapacity);
+		JOptionPane.showMessageDialog(null,"اطلاعات بخش\n"+"بخش: "+departmentName+"\n"+"ظرفیت: "+capacity+"\n"+"تعداد بیماران: "+currentPatients+"\n"+"ظرفیت باقی‌مانده: "+availableCapacity);
 	}
 	public void showDepartmentPatient() {
-		JOptionPane.showMessageDialog(null,"بیماران لیست:");
-		for (int i=0;i<patients.size();i++) {
-			JOptionPane.showMessageDialog(null,patients.get(i).getName());
+		String patientsList="";
+		
+		for(int i=0;i<patients.size();i++) {
+			patientsList+=patients.get(i).getName()+"\n";
 		}
+		
+		JOptionPane.showMessageDialog(null,"لیست بیماران:\n"+patientsList);
 	}
 	public void showDepartmentDoctor() {
-		JOptionPane.showMessageDialog(null,"ها دکتر لیست:");
-		for (int i=0;i<doctors.size();i++) {
-			System.out.println(doctors.get(i).getName());
+		String doctorsList="";
+		
+		for(int i=0;i<doctors.size();i++) {
+			doctorsList+=doctors.get(i).getName()+"\n";
 		}
-	}	
+		
+		JOptionPane.showMessageDialog(null,
+				"لیست دکترها:\n"+doctorsList);
+	}
 	public void addDoctor(Doctor doctor) {
 		doctors.add(doctor);
 	}
@@ -109,7 +111,12 @@ public class Department {
 		budget+=amount;
 	}
 	public boolean hasPatient(Patient patient) {
-		return patients.contains(patient);
+		for(int i=0; i<patients.size();i++) {
+			if(patients.get(i).getPatientId().equals(patient.getPatientId())) {
+				return true;
+			}
+		}
+		return false;
 	}
 	public boolean hasDoctor(Doctor doctor) {
 		return doctors.contains(doctor);
