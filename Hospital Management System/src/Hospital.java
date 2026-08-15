@@ -2,6 +2,8 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 
+import javax.swing.JOptionPane;
+
 public class Hospital {
 	
 	private  ArrayList<Department> departments;
@@ -82,177 +84,225 @@ public class Hospital {
 	}
  	public void admit (Patient patient, Doctor doctor) {
  		
- 		if(inPatientWard.getCurrentPatients()==inPatientWard.getCapacity()) {
- 			System.out.println("ظرفیت بخش تکمیل است.");
+ 		if(inPatientWard.getCurrentPatients()== inPatientWard.getCapacity()) {
+ 			JOptionPane.showMessageDialog(null,"ظرفیت بخش تکمیل است.");
  			return;
  		}
  		
  		if(countDocPatients(doctor)==1) {
- 			System.out.println(".است تکمیل موردنظر پزشک بیماران ظرفیت");
+ 			JOptionPane.showMessageDialog(null,".است تکمیل موردنظر پزشک بیماران ظرفیت");
  			return;
  		}
  		
  		if(inPatientWard.hasPatient(patient)) {
- 			System.out.println("بیمار قبلا در بخش ثبت شده است.");
+ 			JOptionPane.showMessageDialog(null,"بیمار قبلا در بخش ثبت شده است.");
+ 			return;
  		}
  		
  		Appointment appointment= new Appointment(patient,doctor,inPatientWard,LocalDate.now(), LocalTime.now());
  		appointment.setAppointmentStatus("شد پذیرش.");
+ 		AppointmentDAO appointmentDAO3= new AppointmentDAO();
+ 		appointmentDAO3.addAppointment(appointment);
  		appointments.add(appointment);
  		inPatientWard.addPatient(patient);
+ 		DepartmentDAO departmentDAO3= new DepartmentDAO();
+ 		departmentDAO3.addPatient(inPatientWard, patient);
  		billingSystem.createBill(patient,inPatientWard);
  	}
- 	public void emergency(Patient patient, Doctor doctor) {
+	public void emergency(Patient patient, Doctor doctor) {
  		Appointment appointment;
+ 		AppointmentDAO appointmentDAO3= new AppointmentDAO();
+ 		DepartmentDAO departmentDAO3= new DepartmentDAO();
  		
  		if(emergency.getCurrentPatients()<emergency.getCapacity()) {
  			
  			if(!checkDocShift(doctor,LocalDate.now(),LocalTime.now())) {
- 	 			System.out.println("ندارد حضور اورژانس در موردنظر دکتر.");
+ 				JOptionPane.showMessageDialog(null,"ندارد حضور اورژانس در موردنظر دکتر.");
  	 			return;
  			}
  			
  			if(countDocEmPatients(doctor)==2) {
- 	 			System.out.println(".است تکمیل موردنظر پزشک بیماران ظرفیت");
+ 	 			JOptionPane.showMessageDialog(null,".است تکمیل موردنظر پزشک بیماران ظرفیت");
  	 			return;
  	 		}
  			
- 			 appointment= new Appointment(patient, doctor,emergency, LocalDate.now(), LocalTime.now());
+ 			appointment= new Appointment(patient, doctor,emergency, LocalDate.now(), LocalTime.now());
  			appointment.setAppointmentStatus("اورژانسی");
+ 			appointmentDAO3.addAppointment(appointment);
  			appointments.add(appointment);
- 	 		emergency.addPatient(patient);
+ 			emergency.addPatient(patient);
+ 	 		departmentDAO3.addPatient(emergency, patient);
  	 		billingSystem.createBill(patient, emergency);
  	 		return;
  		}else {
- 			System.out.println(".شود می منتقل دیگر بخش به بیمار است نکمیل اورژانس ؛ظرفیت");
+ 			JOptionPane.showMessageDialog(null,".شود می منتقل دیگر بخش به بیمار است نکمیل اورژانس ؛ظرفیت" );
  		}
  		
  		if(inPatientWard.getCurrentPatients()<inPatientWard.getCapacity()) {
  			
  			if(countDocPatients(doctor)==2) {
- 	 			System.out.println(".است تکمیل موردنظر پزشک بیماران ظرفیت");
+ 				JOptionPane.showMessageDialog(null,".است تکمیل موردنظر پزشک بیماران ظرفیت");
  	 			return;
  	 		}
  			
  			appointment= new Appointment(patient, doctor,inPatientWard, LocalDate.now(), LocalTime.now());
  			appointment.setAppointmentStatus("اورژانسی");
+ 			appointmentDAO3.addAppointment(appointment);
  			appointments.add(appointment);
  			inPatientWard.addPatient(patient);
- 			billingSystem.createBill(patient, emergency);
+ 	 		departmentDAO3.addPatient(inPatientWard, patient);
+ 			billingSystem.createBill(patient, inPatientWard);
  			return;
  		}
  		
- 		System.out.println("هشدار وضعیت بحرانی: ظرفیت بخش ها تکمیل است و بیمار اورژانسی جدید وارد شد.");
+ 		JOptionPane.showInternalMessageDialog(null,"هشدار وضعیت بحرانی: ظرفیت بخش ها تکمیل است و بیمار اورژانسی جدید وارد شد.");
  		appointment= new Appointment(patient, doctor,emergency, LocalDate.now(), LocalTime.now());
  		appointment.setAppointmentStatus(" خازج از ظرفیت اورژانسی");
-			appointments.add(appointment);
-			emergency.addPatient(patient);
-			billingSystem.createBill(patient, emergency);
+ 		appointmentDAO3.addAppointment(appointment);
+ 		appointments.add(appointment);
+ 		emergency.addPatient(patient);
+ 		departmentDAO3.addPatient(emergency, patient);
+ 		billingSystem.createBill(patient, emergency);
  	}
- 	public void disCharge (Patient patient, Department department) {
- 		if (department.getCurrentPatients()==0) {
- 			System.out.println("!است خالی بخش");
- 			return;
- 		}
- 		department.removePatient(patient);
- 		for(int i=0; i<appointments.size(); i++) {
- 			Appointment a= appointments.get(i);
- 			if(a.getPatient()==patient && a.getDepartment()==department) {
- 				a.setAppointmentStatus(".شد ترخیص");
- 				
- 			}
- 		}
- 		if (department.getCurrentPatients()==0) {
- 			System.out.println("شد تخلیه کامل طور به بخش.");
- 			billingSystem.addDepartmentReward(department);
- 		}
+	public void disCharge(Patient patient,Department department) {
+ 		
+ 	    if(department.getCurrentPatients()==0) {
+ 	        JOptionPane.showMessageDialog(null,"!است خالی بخش");
+ 	        return;
+ 	    }
+ 	    
+ 	    DepartmentDAO departmentDAO3= new DepartmentDAO();
+ 	    AppointmentDAO appointmentDAO3= new AppointmentDAO();
+ 	    
+ 	    if(!department.hasPatient(patient)) {
+ 	        JOptionPane.showMessageDialog(null,"بیمار موردنظر در این بخش نیست.");
+ 	        return;
+ 	    }
+ 	    department.removePatient(patient);
+ 	    departmentDAO3.removePatient(department,patient);
+ 	    
+ 	    for(int i=0; i<appointments.size();i++) {
+ 	        Appointment a=appointments.get(i);
+ 	        
+ 	        if(a.getPatient()== patient && a.getDepartment()== department) {
+ 	            a.setAppointmentStatus(".شد ترخیص");
+ 	            appointmentDAO3.updateAppointmentStatus(a);
+ 	        }
+ 	    }
+ 	    
+ 	    if(department.getCurrentPatients()==0) {
+ 	        JOptionPane.showMessageDialog(null,"شد تخلیه کامل طور به بخش.");
+ 	        billingSystem.addDepartmentReward(department);
+ 	    }
  	}
- 	public void visit(Patient patient, Doctor doctor, LocalDate date, LocalTime time) {
+	public void visit(Patient patient, Doctor doctor, LocalDate date, LocalTime time) {
  		
  		if(date.isBefore(LocalDate.now())) {
- 			System.out.println("است نامعتبر شده وارد تاریخ.");
+ 			JOptionPane.showMessageDialog(null,"است نامعتبر شده وارد تاریخ.");
  			return;
  		}
  		
  		if(LocalDate.now().equals(date) && time.isBefore(LocalTime.now())) {
- 			System.out.println("است نامعتبر شده وارد زمان.");
+ 			JOptionPane.showMessageDialog(null,"است نامعتبر شده وارد زمان.");
  			return;
  		}
+ 		
  		if( !((!time.isBefore(LocalTime.of(8, 0)) && time.isBefore(LocalTime.of(11, 30))) || (!time.isBefore(LocalTime.of(16, 0)) && time.isBefore(LocalTime.of(19, 30)))) ) {
- 			System.out.println("است نامعتبر شده وارد زمان.");
+ 			JOptionPane.showMessageDialog(null,"است نامعتبر شده وارد زمان.");
  			return;
  		}
  		
  		if (countDepAppointments(spacialtyClinic,date)==5) {
- 			System.out.println(".است تکمیل روز این در کلینیک ظرفیت");
+ 			JOptionPane.showMessageDialog(null,".است تکمیل روز این در کلینیک ظرفیت");
  			return;
  		}
+ 		
  		if(!checkDocShift(doctor,date,time)) {
- 			System.out.println("ندارد حضور کلینیک در موردنظر زمان در دکنر.");
+ 			JOptionPane.showMessageDialog(null,"ندارد حضور کلینیک در موردنظر زمان در دکنر.");
  			return;
  		}
+ 		
  		if(countDocAppointments(doctor,date)==2) {
- 			System.out.println(".است تکمیل روز این در موردنظر پزشک نوبت ظرفیت");
+ 			JOptionPane.showMessageDialog(null,".است تکمیل روز این در موردنظر پزشک نوبت ظرفیت");
  			return;
  		}
+ 		
  		if(checkAppointmentTime(doctor,date,time)) {
- 			System.out.println(".است شده رزرو قبلا موردنظر پزشک برای ساعت این");
+ 			JOptionPane.showMessageDialog(null,".است شده رزرو قبلا موردنظر پزشک برای ساعت این");
  			return;
  		}
- 			Appointment appointment= new Appointment(patient, doctor,spacialtyClinic, date, time);
- 			appointments.add(appointment);
- 			spacialtyClinic.addPatient(patient);
- 			billingSystem.createBill(patient, spacialtyClinic);
+ 		
+ 		Appointment appointment= new Appointment(patient, doctor,spacialtyClinic, date, time);
+ 		AppointmentDAO appointmentDAO3= new AppointmentDAO();
+ 		appointmentDAO3.addAppointment(appointment);
+ 		appointments.add(appointment);
+ 		spacialtyClinic.addPatient(patient);
+ 		DepartmentDAO departmentDAO3= new DepartmentDAO();
+ 		departmentDAO3.addPatient(spacialtyClinic, patient);
+ 		billingSystem.createBill(patient, spacialtyClinic);
  	}
- 	public void completeVisit(String appointmentId) {
+	public void completeVisit(String appointmentId) {
  		Appointment a= findAppointmentById(appointmentId);
  		
- 		if(a==null) {
- 			System.out.println("نیست موجود موردنظر نوبت.");
+ 		if(a== null) {
+ 			JOptionPane.showMessageDialog(null,"نیست موجود موردنظر نوبت.");
  			return;
  		}
  		
  		a.setAppointmentStatus(".شد ویزیت");
+ 		AppointmentDAO appointmentDAO3= new AppointmentDAO();
+ 		appointmentDAO3.updateAppointmentStatus(a);
  		a.getDepartment().removePatient(a.getPatient());
- 	}
+ 		DepartmentDAO departmentDAO3= new DepartmentDAO();
+ 		departmentDAO3.removePatient(a.getDepartment(),a.getPatient());
+ 	}	
 	public void showDepartmentsName() {
 		for(int i=0; i<departments.size(); i++) {
-			System.out.println(departments.get(i).getDepartmentName());
+			JOptionPane.showInternalMessageDialog(null,departments.get(i).getDepartmentName());
 		}
 	}
 	public void showDepartmentsInformation() {
 		for(int i=0; i<departments.size(); i++) {
 			departments.get(i).showDepartmentInformation();
-			System.out.println("---------------");
+			JOptionPane.showMessageDialog(null,"---------------");
 		}
 	}
-	public int countDocAppointments(Doctor doctor, LocalDate date) {
+	public int countDocAppointments(Doctor doctor,LocalDate date) {
 		int count=0;
+		AppointmentDAO appointmentDAO3=new AppointmentDAO();
+		ArrayList<Appointment> doctorAppointments3=appointmentDAO3.getAppointmentsByDoctor(doctor,date);
 		
-		for(int i=0; i<appointments.size();i++) {
-			Appointment a= appointments.get(i);
-			if(a.getDoctor()== doctor && a.getAppointmentDate().equals(date)&& !a.getAppointmentStatus().equals(".شد ویزیت")) {
-				count++;
-			}
-		}
-		return count;
-	}
-	public int countDepAppointments(Department department, LocalDate date) {
-		int count=0;
-		
-		for(int i=0; i<appointments.size();i++) {
-			Appointment a= appointments.get(i);
+		for(int i=0; i<doctorAppointments3.size(); i++) {
+			Appointment a=doctorAppointments3.get(i);
 			
-			if(a.getDepartment()==department  && a.getAppointmentDate().equals(date)&& !a.getAppointmentStatus().equals(".شد ویزیت")) {
+			if(!a.getAppointmentStatus().equals(".شد ویزیت")) {
 				count++;
 			}
 		}
 		return count;
 	}
-	public boolean checkAppointmentTime(Doctor doctor, LocalDate date, LocalTime time) {
-		for (int i=0; i<appointments.size(); i++) {
-			Appointment a = appointments.get(i);
-			if(a.getDoctor()==doctor && a.getAppointmentDate().equals(date) && a.getAppointmentTime().equals(time)) {
+	public int countDepAppointments(Department department,LocalDate date) {
+		int count=0;
+		AppointmentDAO appointmentDAO3=new AppointmentDAO();
+		ArrayList<Appointment> departmentAppointments3= appointmentDAO3.getAppointmentsByDepartment(department,date);
+		
+		for(int i=0;i<departmentAppointments3.size();i++) {
+			Appointment a=departmentAppointments3.get(i);
+			
+			if(!a.getAppointmentStatus().equals(".شد ویزیت")) {
+				count++;
+			}
+		}
+		return count;
+	}
+	public boolean checkAppointmentTime(Doctor doctor,LocalDate date,LocalTime time) {
+		AppointmentDAO appointmentDAO3=new AppointmentDAO();
+		ArrayList<Appointment> doctorAppointments3=appointmentDAO3.getAppointmentsByDoctor(doctor,date);
+		
+		for(int i=0;i<doctorAppointments3.size();i++) {
+			Appointment a=doctorAppointments3.get(i);
+			
+			if(a.getAppointmentTime().equals(time)) {
 				return true;
 			}
 		}
@@ -260,9 +310,13 @@ public class Hospital {
 	}
 	public int countDocPatients(Doctor doctor) {
 		int count=0;
-		for(int i=0; i<appointments.size(); i++) {
-			Appointment a= appointments.get(i);
-			if(a.getDoctor()== doctor && a.getDepartment()== inPatientWard && !a.getAppointmentStatus().equals(".شد ترخیص")) {
+		AppointmentDAO appointmentDAO3= new AppointmentDAO();
+		ArrayList<Appointment> doctorPatients3=appointmentDAO3.getAppointmentsByDoctorAndDepartment(doctor,inPatientWard);
+		
+		for(int i=0; i<doctorPatients3.size(); i++) {
+			Appointment a=doctorPatients3.get(i);
+			
+			if(!a.getAppointmentStatus().equals(".شد ترخیص")) {
 				count++;
 			}
 		}
@@ -270,9 +324,13 @@ public class Hospital {
 	}
 	public int countDocEmPatients(Doctor doctor) {
 		int count=0;
-		for(int i=0; i<appointments.size(); i++) {
-			Appointment a= appointments.get(i);
-			if(a.getDoctor()== doctor && a.getDepartment()==emergency &&!a.getAppointmentStatus().equals(".شد ترخیص")) {
+		AppointmentDAO appointmentDAO3=new AppointmentDAO();
+		ArrayList<Appointment> doctorPatients3=appointmentDAO3.getAppointmentsByDoctorAndDepartment(doctor,emergency);
+		
+		for(int i=0;i<doctorPatients3.size();i++) {
+			Appointment a=doctorPatients3.get(i);
+			
+			if(!a.getAppointmentStatus().equals(".شد ترخیص")) {
 				count++;
 			}
 		}
@@ -281,181 +339,180 @@ public class Hospital {
 	public void setDocShift(Doctor doctor, LocalDate date, Shift selectedShift) {
 		
 		if(selectedShift != morning && selectedShift != evening && selectedShift != night) {
-			
-			System.out.println("است معتبر نا شده انتخاب شیفت.");
+			JOptionPane.showMessageDialog(null,"است معتبر نا شده انتخاب شیفت.");
 			return;
 		}
 		
 		int count=0;
 		
-		for(int i=0;i<shifts.size();i++ ) {
-			Shift a= shifts.get(i);
+		for(int i=0; i<shifts.size(); i++ ) {
+			Shift a=shifts.get(i);
 			
 			if(a.getDoctor()==doctor && a.getDate().equals(date)) {
 				count++;
 			}
-		
 		}
 		
 		if(count==2) {
-			System.out.println("نیست مجاز دکتر برای شیفت انتخاب.");
+			JOptionPane.showMessageDialog(null,"نیست مجاز دکتر برای شیفت انتخاب.");
 			return;
 			}
 		
 		int count2=0;
-		for(int i=0;i<shifts.size();i++ ) {
-			Shift a= shifts.get(i);
+		for(int i=0; i<shifts.size(); i++ ) {
+			Shift a=shifts.get(i);
+			
 			if(a.getShiftName().equals(selectedShift.getShiftName()) && a.getDate().equals(date) && spacialtyClinic.getDoctorsList().contains(a.getDoctor()) && spacialtyClinic.getDoctorsList().contains(doctor)) {
 				count2++;
 			}
-			
 		}
+		
 		if(count2==3) {
-			System.out.println("ظرفیت این شیفت تکمیل است.");
+			JOptionPane.showMessageDialog(null,"ظرفیت این شیفت تکمیل است.");
 			return;
 		}
 		
 		int count3=0;
-		for(int i=0;i<shifts.size();i++ ) {
-			Shift a= shifts.get(i);
-			if(a.getShiftName().equals(selectedShift.getShiftName()) && a.getDate().equals(date) && emergency.getDoctorsList().contains(a.getDoctor()) &&  emergency.getDoctorsList().contains(doctor)) {
+		for(int i=0; i<shifts.size(); i++ ) {
+			Shift a=shifts.get(i);
+			
+			if(a.getShiftName().equals(selectedShift.getShiftName()) && a.getDate().equals(date) && emergency.getDoctorsList().contains(a.getDoctor()) && emergency.getDoctorsList().contains(doctor)) {
 				count3++;
 			}
 			
 		}
+		
 		if(count3==3) {
-			System.out.println("ظرفیت این شیفت تکمیل است.");
+			JOptionPane.showMessageDialog(null,"ظرفیت این شیفت تکمیل است.");
 			return;
 		}
 		
 		if(spacialtyClinic.getDoctorsList().contains(doctor) && selectedShift==night) {
-			System.out.println("شیفت برای دکتر موردنظر معتبر نمی باشد.");
+			JOptionPane.showMessageDialog(null,"شیفت برای دکتر موردنظر معتبر نمی باشد.");
 			return;
 		}
 			
-		
-		Shift shift= new Shift(selectedShift.getShiftName(),doctor,date,selectedShift.getStartTime(),selectedShift.getEndTime());
+		Shift shift=new Shift(selectedShift.getShiftName(),doctor,date,selectedShift.getStartTime(),selectedShift.getEndTime());
+		ShiftDAO shiftDAO=new ShiftDAO();
+		shiftDAO.addShift(shift);
 		shifts.add(shift);
-		System.out.println("شیفت با موفقیت ثبت شد.");
+		JOptionPane.showMessageDialog(null,"شیفت با موفقیت ثبت شد.");
 	}
 	public boolean checkDocShift(Doctor doctor, LocalDate date, LocalTime time) {
 
-	    for (int i = 0; i < shifts.size(); i++) {
+		ShiftDAO shiftDAO=new ShiftDAO();
+		ArrayList<Shift> shifts=shiftDAO.getShiftsByDate(date);
 
-	        Shift a = shifts.get(i);
-	        if (a.getDoctor() == doctor && a.getDate().equals(date)) {
-	        	
-	        	
-	        	 if (a.getEndTime().equals(LocalTime.of(0, 0))) {
-	        		 if (!time.isBefore(a.getStartTime())) {
-		                    return true;
-	        		 }
+		for(int i=0;i<shifts.size();i++) {
 
-	        	 } else {
+			Shift a=shifts.get(i);
+			if(a.getDoctor().getId().equals(doctor.getId()) && a.getDate().equals(date)) {
+				
+				
+				if(a.getEndTime().equals(LocalTime.of(0,0))) {
+					if(!time.isBefore(a.getStartTime())) {
+						return true;
+					}
 
-	                if (time.isBefore(a.getEndTime())
-	                        && !time.isBefore(a.getStartTime())) {
-	                    return true;
-	                }
-	            }
-	        }
-	    }
+				}else {
 
-	    return false;
+					if(time.isBefore(a.getEndTime())
+							&& !time.isBefore(a.getStartTime())) {
+						return true;
+					}
+				}
+			}
+		}
+
+		return false;
 	}
 	public void showWaitingAppointments() {
-		LocalDate today= LocalDate.now();
-		LocalTime now= LocalTime.now();
+		LocalDate today=LocalDate.now();
+		LocalTime now=LocalTime.now();
+		AppointmentDAO appointmentDAO=new AppointmentDAO();
+		ArrayList<Appointment> appointments=appointmentDAO.getAllAppointments();
 		
-		for(int i=0; i<appointments.size(); i++) {
-			Appointment a = appointments.get(i);
+		for(int i=0;i<appointments.size();i++) {
+			Appointment a=appointments.get(i);
 			
-			if(a.getDepartment()==spacialtyClinic && ((a.getAppointmentDate().equals(today) && !a.getAppointmentTime().isBefore(now)) || a.getAppointmentDate().isAfter(today))) {
+			if(a.getDepartment().getDepartmentName().equals(spacialtyClinic.getDepartmentName()) && ((a.getAppointmentDate().equals(today) && !a.getAppointmentTime().isBefore(now)) || a.getAppointmentDate().isAfter(today))) {
 				a.showAppointmentInformation();
-				System.out.println("------------------");
+				JOptionPane.showMessageDialog(null,"------------------");
 			}
-			
-			
 		}
 	}
 	public void addAppointment(Appointment appointment) {
 		appointments.add(appointment);
 	}
 	public Appointment findAppointmentById(String appointmentId) {
-		
-		for(int i=0; i<appointments.size(); i++) {
-			Appointment a= appointments.get(i);
-			
-			if(a.getAppointmentId().equals(appointmentId)) {
-				return a;
-			}
-		}
-		return null;
+		AppointmentDAO appointmentDAO=new AppointmentDAO();
+		return appointmentDAO.findAppointmentById(appointmentId);
 	}
 	public void showAllPatients() {
-		System.out.println("بخش اورژانس:");
-		System.out.println(emergency.getPatientsList());
-		System.out.println("-----------------");
-		System.out.println("بخش بستری:");
-		System.out.println(inPatientWard.getPatientsList());
-		System.out.println("-----------------");
-		System.out.println("کلینیک:");
-		System.out.println(spacialtyClinic.getPatientsList());
+		JOptionPane.showMessageDialog(null,"بخش اورژانس:");
+		JOptionPane.showMessageDialog(null,emergency.getPatientsList());
+		JOptionPane.showMessageDialog(null,"-----------------");
+		JOptionPane.showMessageDialog(null,"بخش بستری:");
+		JOptionPane.showMessageDialog(null,inPatientWard.getPatientsList());
+		JOptionPane.showMessageDialog(null,"-----------------");
+		JOptionPane.showMessageDialog(null,"کلینیک:");
+		JOptionPane.showMessageDialog(null,spacialtyClinic.getPatientsList());
 	}
 	public void showAllDoctors() {
-		System.out.println("بخش اورژانس:");
-		System.out.println(emergency.getDoctorsList());
-		System.out.println("-----------------");
-		System.out.println("بخش بستری:");
-		System.out.println(inPatientWard.getDoctorsList());
-		System.out.println("-----------------");
-		System.out.println("کلینیک:");
-		System.out.println(spacialtyClinic.getDoctorsList());
+		JOptionPane.showMessageDialog(null,"بخش اورژانس:");
+		JOptionPane.showMessageDialog(null,emergency.getDoctorsList());
+		JOptionPane.showMessageDialog(null,"-----------------");
+		JOptionPane.showMessageDialog(null,"بخش بستری:");
+		JOptionPane.showMessageDialog(null,inPatientWard.getDoctorsList());
+		JOptionPane.showMessageDialog(null,"-----------------");
+		JOptionPane.showMessageDialog(null,"کلینیک:");
+		JOptionPane.showMessageDialog(null,spacialtyClinic.getDoctorsList());
 	}
 	public void showTodayAdmissions() {
-		LocalDate today= LocalDate.now();
+		LocalDate today=LocalDate.now();
+		AppointmentDAO appointmentDAO= new AppointmentDAO();
+		ArrayList<Appointment> appointments3= appointmentDAO.getAppointmentsByDate(today);
 		
-		for(int i=0; i<appointments.size(); i++) {
-			Appointment a=appointments.get(i);
+		for(int i=0; i<appointments3.size(); i++) {
+			Appointment a=appointments3.get(i);
 			
-			if(a.getAppointmentDate().equals(today) && a.getDepartment()==emergency) {
-				System.out.println("اورژانس");
+			if(a.getDepartment().getDepartmentName().equals(emergency.getDepartmentName())) {
+				JOptionPane.showMessageDialog(null,"اورژانس");
 				a.showAppointmentInformation();
-				System.out.println("-------------");
+				JOptionPane.showMessageDialog(null,"-------------");
 			}
 			
-			if(a.getAppointmentDate().equals(today) && a.getDepartment()==inPatientWard) {
-				System.out.println("بستری:");
+			if(a.getDepartment().getDepartmentName().equals(inPatientWard.getDepartmentName())) {
+				JOptionPane.showMessageDialog(null,"بستری:");
 				a.showAppointmentInformation();
 			}
 		}
 	}
 	public void showTodayDoctorAppointment(Doctor doctor) {
-		LocalDate today= LocalDate.now();
+		LocalDate today=LocalDate.now();
+		AppointmentDAO appointmentDAO=new AppointmentDAO();
+		ArrayList<Appointment> doctorAppointments=appointmentDAO.getAppointmentsByDoctor(doctor,today);
 		
-		for(int i=0; i<appointments.size(); i++) {
-			Appointment a=appointments.get(i);
-			
-			if(a.getDoctor()==doctor && a.getAppointmentDate().equals(today)) {
-				a.showAppointmentInformation();
-				System.out.println("----------------");
-			}
+		for(int i=0; i<doctorAppointments.size();i++) {
+			Appointment a=doctorAppointments.get(i);
+			a.showAppointmentInformation();
+			JOptionPane.showMessageDialog(null,"----------------");
 		}
-		
 	}
 	public void showShiftsByDate(LocalDate date) {
+		ShiftDAO shiftDAO= new ShiftDAO();
+		ArrayList<Shift> shifts3=shiftDAO.getShiftsByDate(date);
 		
-		for(int i=0; i<shifts.size(); i++) {
-			Shift a=shifts.get(i);
+		for(int i=0; i<shifts3.size(); i++) {
+			Shift a=shifts3.get(i);
 			
-			if(a.getDate().equals(date) && emergency.getDoctorsList().contains(a.getDoctor())) {
+			if(emergency.getDoctorsList().contains(a.getDoctor())) {
 				System.out.println("اورژانس بخش");
 				a.showShiftInformation();
 				System.out.println(".................");
 			}
-			System.out.println("--------------------");
 			
-			if(a.getDate().equals(date) && spacialtyClinic.getDoctorsList().contains(a.getDoctor())) {
+			if(spacialtyClinic.getDoctorsList().contains(a.getDoctor())) {
 				System.out.println("بخش و کلینیک");
 				a.showShiftInformation();
 				System.out.println(".................");
