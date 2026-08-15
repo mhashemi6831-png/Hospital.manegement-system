@@ -15,7 +15,7 @@ public class Main {
 		String username = JOptionPane.showInputDialog(null,"نام کاربری:");
 		String password = JOptionPane.showInputDialog(null,"رمز عبور:");
 		
-		if(username !=null && password!=null && username.equals("") && password.equals("")) {
+		if(username !=null && password!=null && username.equals("admin.H") && password.equals("135236")) {
             boolean running = true;
             
             while(running) {
